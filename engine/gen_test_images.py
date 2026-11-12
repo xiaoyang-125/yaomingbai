@@ -10,9 +10,17 @@ import sys
 from PIL import Image, ImageDraw, ImageFont, ImageEnhance, ImageFilter
 
 FONT_CANDIDATES = [
+    # Windows
     r"C:\Windows\Fonts\msyh.ttc",
     r"C:\Windows\Fonts\simhei.ttf",
     r"C:\Windows\Fonts\simsun.ttc",
+    # macOS（含中文字形的系统字体）
+    "/System/Library/Fonts/Hiragino Sans GB.ttc",
+    "/System/Library/Fonts/Supplemental/Songti.ttc",
+    "/Library/Fonts/Arial Unicode.ttf",
+    # Linux
+    "/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc",
+    "/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc",
 ]
 
 MANUALS = [
@@ -68,6 +76,8 @@ def load_font(size):
                 return ImageFont.truetype(p, size)
             except Exception:
                 continue
+    # 找不到中文字体时默认像素字体不含汉字字形，会渲染成方块导致 OCR 读到乱码
+    print("WARNING: 未找到中文字体，渲染结果可能无法识别", file=sys.stderr)
     return ImageFont.load_default()
 
 
@@ -93,13 +103,12 @@ def draw_manual(manual, dark=False):
 
 
 def slant(img):
-    """斜角拍摄：透视形变（模拟四点单应）"""
+    """斜角拍摄：透视形变（把源图四角映射到输出四角）"""
     w, h = img.size
     bg = Image.new("RGB", (w + 120, h + 120), (210, 210, 210))
-    dst = img.transform(
-        (w, h), Image.PERSPECTIVE,
-        (0, 60, w - 40, 0, w, h - 90, 30, h),  # 四点目标
-        resample=Image.BICUBIC)
+    # QUAD 参数顺序：源图 左上、左下、右下、右上
+    quad = (30, 0, 0, h - 40, w - 20, h, w, 25)
+    dst = img.transform((w, h), Image.QUAD, quad, resample=Image.BICUBIC)
     bg.paste(dst, (60, 60))
     return bg
 

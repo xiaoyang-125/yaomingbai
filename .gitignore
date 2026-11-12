@@ -7,9 +7,10 @@ bin/
 *.exe
 *.exe~
 
-# 运行时产物（上传原图、预处理图、TTS 音频）
+# 运行时产物（上传原图、预处理图、TTS 音频、日志）
 storage/uploads/
 storage/audio/
+storage/*.log
 
 # Python
 __pycache__/
