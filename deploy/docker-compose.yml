@@ -1,0 +1,46 @@
+version: "3.8"
+
+# 药明白 - Docker Compose 部署（app + mysql）
+# 使用：ZHIPU_API_KEY=xxx docker compose up -d --build
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: yaomingbai-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: yaomingbai123
+      MYSQL_DATABASE: yaomingbai
+      TZ: Asia/Shanghai
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pyaomingbai123"]
+      interval: 6s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: yaomingbai-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      PORT: "8080"
+      MYSQL_DSN: root:yaomingbai123@tcp(mysql:3306)/yaomingbai?charset=utf8mb4&parseTime=True&loc=Local
+      ZHIPU_API_KEY: ${ZHIPU_API_KEY}
+      ZHIPU_MODEL: glm-4-flash
+    ports:
+      - "8080:8080"
+    volumes:
+      # PaddleOCR 模型缓存（首次启动自动下载，之后复用）
+      - paddle_models:/root/.paddleocr
+      # 运行时产物（处理后图片 / TTS 音频）
+      - app_data:/app/uploads
+      - app_data:/app/static
+
+volumes:
+  mysql_data:
+  paddle_models:
+  app_data:

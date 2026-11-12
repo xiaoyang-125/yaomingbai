@@ -1,0 +1,36 @@
+/* 适老化设计变量：字号与触控尺寸集中在此，避免各组件散落魔法数字 */
+:root {
+  /* 主色 */
+  --c-primary: #1a8a5e;
+  --c-primary-dark: #146d49;
+  --c-primary-soft: #e7f4ed;
+
+  /* 警示色 */
+  --c-danger: #d43c2c;
+  --c-danger-dark: #a02819;
+  --c-danger-soft: #fdeceb;
+
+  /* 中性色 */
+  --c-text: #222222;
+  --c-text-secondary: #66717d;
+  --c-bg: #f5f7fa;
+  --c-surface: #ffffff;
+  --c-border: #e3e6ea;
+
+  /* 字号（文档口径：按钮/正文大字号，关键信息 ≥ 32px） */
+  --fs-title: 34px;
+  --fs-subtitle: 22px;
+  --fs-heading: 26px;
+  --fs-body: 24px;
+  --fs-key: 32px;
+  --fs-button: 30px;
+  --fs-hint: 22px;
+  --fs-badge: 22px;
+
+  /* 尺寸 */
+  --btn-height: 64px;
+  --radius-card: 16px;
+  --radius-btn: 14px;
+  --radius-pill: 999px;
+  --app-max-width: 560px;
+}

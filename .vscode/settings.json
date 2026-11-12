@@ -1,0 +1,10 @@
+{
+  "go.toolsEnvVars": {
+    "GOPROXY": "https://goproxy.cn,direct"
+  },
+  "files.eol": "\n",
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/web/dist": true
+  }
+}

@@ -1,0 +1,9 @@
+web/node_modules
+web/dist
+node_modules
+bin
+storage
+testdata
+.env
+.DS_Store
+__pycache__
