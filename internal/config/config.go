@@ -19,6 +19,7 @@ type Config struct {
 	ScriptsDir string // Python 引擎脚本目录（默认 engine/）
 	DataDir    string // 运行时数据目录（uploads / audio）
 	SeedFile   string // 知识库种子数据文件
+	KBBackend  string // 知识库实现：json（默认） / mysql
 	WebDist    string // React 构建产物目录（默认 web/dist）
 }
 
@@ -41,6 +42,7 @@ func Load() *Config {
 	c.ScriptsDir = getenv("SCRIPTS_DIR", "engine")
 	c.DataDir = getenv("DATA_DIR", "storage")
 	c.SeedFile = getenv("SEED_FILE", "data/seed_drugs.json")
+	c.KBBackend = getenv("KB_BACKEND", "json")
 	c.WebDist = getenv("WEB_DIST", "web/dist")
 
 	for _, p := range []*string{&c.ScriptsDir, &c.DataDir, &c.WebDist} {

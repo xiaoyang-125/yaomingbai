@@ -31,19 +31,10 @@ func main() {
 		}
 	}
 
-	// MySQL：先建库再连接
-	dbURL, dbName := splitDSN(cfg.MySQLDSN)
-	if err := model.EnsureDatabase(cfg.MySQLDSN, dbURL, dbName); err != nil {
-		log.Fatalf("建库失败（请检查 MySQL 是否运行、账号密码是否正确）: %v", err)
-	}
-	db, err := model.Connect(cfg.MySQLDSN)
+	// 知识库：json（默认，本机演示）/ mysql（答辩演示表设计）
+	kb, err := buildKnowledgeBase(cfg)
 	if err != nil {
-		log.Fatalf("连接数据库失败: %v", err)
-	}
-	if n, err := model.SeedFromFile(db, cfg.SeedFile); err != nil {
-		log.Printf("知识库种子数据导入失败: %v", err)
-	} else if n > 0 {
-		log.Printf("知识库已导入 %d 条说明书", n)
+		log.Fatalf("初始化知识库失败: %v", err)
 	}
 
 	// OCR 常驻子进程
@@ -60,7 +51,7 @@ func main() {
 	taskStore := store.NewTaskStore()
 	pl := &pipeline.Pipeline{
 		Cfg:   cfg,
-		DB:    db,
+		KB:    kb,
 		Store: taskStore,
 		OCR:   engine,
 		LLM:   llm.NewClient(cfg.ZhipuAPIKey, cfg.ZhipuBase, cfg.ZhipuModel),
@@ -99,6 +90,36 @@ func main() {
 		fmt.Fprintf(os.Stderr, "服务启动失败: %v\n", err)
 		os.Exit(1)
 	}
+}
+
+// buildKnowledgeBase 按配置构建知识库实现。
+// json：把 data/seed_drugs.json 读进内存，不需要 MySQL；
+// mysql：建库建表并导入种子数据，用于演示数据库设计。
+func buildKnowledgeBase(cfg *config.Config) (model.KnowledgeBase, error) {
+	if cfg.KBBackend == "mysql" {
+		dbURL, dbName := splitDSN(cfg.MySQLDSN)
+		if err := model.EnsureDatabase(cfg.MySQLDSN, dbURL, dbName); err != nil {
+			return nil, fmt.Errorf("建库失败（请检查 MySQL 是否运行、账号密码是否正确）: %w", err)
+		}
+		db, err := model.Connect(cfg.MySQLDSN)
+		if err != nil {
+			return nil, fmt.Errorf("连接数据库失败: %w", err)
+		}
+		if n, err := model.SeedFromFile(db, cfg.SeedFile); err != nil {
+			log.Printf("知识库种子数据导入失败: %v", err)
+		} else if n > 0 {
+			log.Printf("知识库已导入 %d 条说明书", n)
+		}
+		log.Printf("知识库: MySQL 实现（drug_manuals 表）")
+		return model.NewMySQLKnowledgeBase(db), nil
+	}
+
+	kb, err := model.LoadJSONKnowledgeBase(cfg.SeedFile)
+	if err != nil {
+		return nil, err
+	}
+	log.Printf("知识库: JSON 实现，已加载 %d 条说明书（%s）", kb.Len(), cfg.SeedFile)
+	return kb, nil
 }
 
 // splitDSN 把 GORM DSN 拆成「无库名管理串」与「库名」

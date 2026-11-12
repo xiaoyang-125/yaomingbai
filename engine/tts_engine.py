@@ -24,6 +24,9 @@ EDGE_TIMEOUT = 20  # 秒：网络不可达时快速失败，触发降级
 
 SAPI_CHINESE_HINTS = ("Chinese", "中文", "Huihui", "Yaoyao", "Kangkeng", "Tracy", "Danny")
 
+# 本地降级引擎名（Windows 用 SAPI，macOS 用 say）
+LOCAL_ENGINE = "say" if sys.platform == "darwin" else "sapi"
+
 
 def synth_edge(text, out_path):
     """主引擎：Edge-TTS 神经网络语音（MP3）"""
@@ -66,6 +69,33 @@ def synth_sapi(text, out_path):
         raise RuntimeError("SAPI 未生成音频（系统可能缺少语音包）")
 
 
+def synth_macos(text, out_path):
+    """降级引擎：macOS say（离线可用，输出 WAV）"""
+    import shutil
+    import subprocess
+
+    if not shutil.which("say"):
+        raise RuntimeError("macOS say 命令不可用")
+
+    # 语速放慢：say 默认约 175 词/分，140 约 -20%，与 Edge-TTS 口径一致
+    base = ["say", "-r", "140", "-o", out_path, "--data-format=LEI16@22050"]
+    try:
+        subprocess.run(base + ["-v", "Tingting", text], check=True, capture_output=True)
+    except subprocess.CalledProcessError:
+        # 系统未安装中文语音时退回默认音色
+        subprocess.run(base + [text], check=True, capture_output=True)
+
+    if not os.path.exists(out_path) or os.path.getsize(out_path) < 1000:
+        raise RuntimeError("say 未生成音频")
+
+
+def synth_local(text, out_path):
+    """按平台选择本地降级引擎：Windows SAPI / macOS say"""
+    if sys.platform == "darwin":
+        return synth_macos(text, out_path)
+    return synth_sapi(text, out_path)
+
+
 def main():
     args = sys.argv[1:]
     if len(args) < 2:
@@ -87,24 +117,24 @@ def main():
             return
         except Exception as e:  # noqa: BLE001
             edge_err = str(e)
-        # 自动降级：换 .wav 后缀走本地 SAPI
+        # 自动降级：换 .wav 后缀走本地引擎（Windows SAPI / macOS say）
         try:
             root, _ = os.path.splitext(out_path)
             wav_path = root + ".wav"
-            synth_sapi(text, wav_path)
-            print(json.dumps({"code": 0, "audio": wav_path, "engine": "sapi", "format": "wav",
+            synth_local(text, wav_path)
+            print(json.dumps({"code": 0, "audio": wav_path, "engine": LOCAL_ENGINE, "format": "wav",
                               "fallback_from": "edge: " + edge_err[:120]},
                              ensure_ascii=False), flush=True)
             return
         except Exception as e2:  # noqa: BLE001
-            print(json.dumps({"code": -1, "error": "edge: %s | sapi: %s" % (edge_err, e2)},
+            print(json.dumps({"code": -1, "error": "edge: %s | %s: %s" % (edge_err, LOCAL_ENGINE, e2)},
                              ensure_ascii=False), flush=True)
             sys.exit(1)
 
-    # 直接指定本地 SAPI 引擎
+    # 直接指定本地引擎
     try:
-        synth_sapi(text, out_path)
-        print(json.dumps({"code": 0, "audio": out_path, "engine": "sapi", "format": "wav"},
+        synth_local(text, out_path)
+        print(json.dumps({"code": 0, "audio": out_path, "engine": LOCAL_ENGINE, "format": "wav"},
                          ensure_ascii=False), flush=True)
     except Exception as e:  # noqa: BLE001
         print(json.dumps({"code": -1, "error": str(e)}, ensure_ascii=False), flush=True)

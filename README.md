@@ -44,7 +44,7 @@ yaomingbai/
 | --- | --- |
 | 前端 | React 19 + TypeScript + Vite（Gin 托管 `web/dist`） |
 | 后端 | Go 1.21+ / Gin / GORM |
-| 数据库 | MySQL 8.0（`drug_manuals`） |
+| 数据库 | MySQL 8.0（`drug_manuals`，可选）；默认 JSON 知识库，`KB_BACKEND=mysql` 可切换 |
 | 图像 | OpenCV（Python 预处理）、PaddleOCR PP-OCRv4 |
 | 文本 | 智谱 GLM-4-Flash（OpenAI 兼容协议，强制 JSON） |
 | 语音 | Edge-TTS（zh-CN-XiaoxiaoNeural，语速 −20%） |
@@ -58,13 +58,18 @@ cp .env.example .env
 # 填写 MySQL 密码、ZHIPU_API_KEY、IMAGE_ENGINE_PY（venv 的 python 路径）
 ```
 
-Python 图像引擎依赖：
+Python 图像引擎依赖（**需要 Python 3.10–3.13**，paddlepaddle 只在 3.10–3.13 提供 macOS arm64 wheel）：
 
 ```bash
-python3 -m venv image-engine
+python3.12 -m venv image-engine
 image-engine/bin/pip install opencv-python numpy edge-tts paddlepaddle paddleocr
 # Windows: image-engine\Scripts\pip install ...
 ```
+
+知识库实现由 `KB_BACKEND` 控制：
+
+- `json`（默认）：启动时把 `data/seed_drugs.json` 读进内存，**不需要 MySQL**
+- `mysql`：建库建表并导入种子数据，用于演示 `drug_manuals` 表设计
 
 ### 2. 一键启动
 
@@ -126,7 +131,7 @@ python3 engine/batch_ocr_test.py      # 批量识别，输出 testdata/ocr_repor
 | --- | --- |
 | 模型参数 | PP-OCRv4（OCR，约 13M）+ GLM-4-Flash（云端受限 JSON 生成） |
 | 数据集 | `testdata/images/`（正常光/暗光/斜角/揉皱）+ `data/seed_drugs.json` |
-| 防幻觉 | `internal/verify/verify.go`：实体对齐 + 知识库实体覆盖/LCS 比对（< 80% 标红） |
+| 防幻觉 | `internal/verify/verify.go`：实体对齐 + 知识库实体覆盖/LCS 比对（< 80% 标红），校验前做中文数字归一化（「一粒」→「1粒」）避免同义改写误判 |
 | 异步任务流 | `internal/pipeline` + `internal/store`（sync.Map 状态机） |
 | 子进程通信 | `internal/ocr/ocr.go`（Stdin/Stdout JSON 行协议） |
 | 适老化 | `web/src/styles/tokens.css`（正文 24px / 关键 32px / 按钮 64px） |

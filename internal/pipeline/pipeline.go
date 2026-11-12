@@ -9,8 +9,6 @@ import (
 	"log"
 	"path/filepath"
 
-	"gorm.io/gorm"
-
 	"yaomingbai/internal/config"
 	"yaomingbai/internal/extract"
 	"yaomingbai/internal/llm"
@@ -28,7 +26,7 @@ const ocrMinRunes = 20
 // Pipeline 异步流水线
 type Pipeline struct {
 	Cfg   *config.Config
-	DB    *gorm.DB
+	KB    model.KnowledgeBase
 	Store *store.TaskStore
 	OCR   *ocr.Engine
 	LLM   *llm.Client
@@ -100,7 +98,7 @@ func (p *Pipeline) Run(task *store.TaskState) {
 
 	// ---- 4.5 防幻觉交叉校验 ----
 	drugName := extract.GuessDrugName(fields, text)
-	drug, err := model.FindByDrugNameLike(p.DB, drugName)
+	drug, err := p.KB.FindByDrugNameLike(drugName)
 	if err != nil {
 		log.Printf("[task %s] 知识库查询失败: %v", task.ID, err)
 		drug = nil

@@ -25,3 +25,4 @@ __pycache__/
 
 # TypeScript 增量构建缓存
 *.tsbuildinfo
+image-engine/

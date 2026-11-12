@@ -33,7 +33,35 @@ var entityRe = regexp.MustCompile(`(\d+(?:\.\d+)?)\s*(粒|片|袋|支|瓶|丸|�
 
 // unitAliases 同义单位归一化（LLM 若换了单位写法也能对齐）
 var unitAliases = map[string]string{
-	"mg": "毫克", "g": "克", "ml": "毫升", "ML": "毫升",
+	"mg": "毫克", "g": "克", "ml": "毫升", "ML": "毫升", "日": "天",
+}
+
+// cnNumeral 中文数字到阿拉伯数字的单字映射（覆盖常见剂量/频次写法）
+var cnNumeral = map[rune]string{
+	'零': "0", '一': "1", '二': "2", '两': "2", '三': "3", '四': "4",
+	'五': "5", '六': "6", '七': "7", '八': "8", '九': "9", '十': "10",
+}
+
+// entityUnitRunes 中文数字后面紧跟这些字时才视为剂量/频次单位
+var entityUnitRunes = map[rune]bool{
+	'粒': true, '片': true, '袋': true, '支': true, '瓶': true, '丸': true,
+	'贴': true, '喷': true, '滴': true, '次': true, '天': true, '日': true,
+	'周': true, '岁': true, '克': true, '毫': true,
+}
+
+// normalizeChineseNumerals 把「一粒」「两次」归一为「1粒」「2次」。
+// 大模型常用中文数字改写，而原文是阿拉伯数字，不归一会导致实体对齐误判。
+func normalizeChineseNumerals(s string) string {
+	runes := []rune(s)
+	var sb strings.Builder
+	for i, r := range runes {
+		if digit, ok := cnNumeral[r]; ok && i+1 < len(runes) && entityUnitRunes[runes[i+1]] {
+			sb.WriteString(digit)
+			continue
+		}
+		sb.WriteRune(r)
+	}
+	return sb.String()
 }
 
 // Report 单字段的校验报告
@@ -50,11 +78,15 @@ type Report struct {
 func Verify(fieldText, baseline, kbStandard string) *Report {
 	r := &Report{Passed: true}
 
+	// 校验前统一中文数字（「一粒」→「1粒」），避免 LLM 用中文数字改写时被误判为幻觉
+	fieldNorm := normalizeChineseNumerals(fieldText)
+	baseNorm := normalizeChineseNumerals(baseline)
+
 	// ---- 第一道：原文实体对齐（滑动窗口核对）----
-	entities := extractEntities(fieldText)
+	entities := extractEntities(fieldNorm)
 	r.Entities = entities
 	for _, e := range entities {
-		if !windowContains(baseline, e) {
+		if !windowContains(baseNorm, e) {
 			r.Missing = append(r.Missing, e)
 			r.Passed = false
 		}
@@ -65,8 +97,9 @@ func Verify(fieldText, baseline, kbStandard string) *Report {
 	// 附判据：LCS 相似度作为参考（低于阈值且实体也未对齐时判失败）。
 	if strings.TrimSpace(kbStandard) != "" {
 		r.KBFound = true
-		r.KBSim = lcsSimilarity(normText(fieldText), normText(kbStandard))
-		if !kbEntitiesCovered(fieldText, kbStandard) {
+		kbNorm := normalizeChineseNumerals(kbStandard)
+		r.KBSim = lcsSimilarity(normText(fieldNorm), normText(kbNorm))
+		if !kbEntitiesCovered(fieldNorm, kbNorm) {
 			r.Passed = false
 		}
 	}
@@ -191,7 +224,9 @@ func unitPattern(unit string) string {
 		return `(?:克|g)`
 	case "毫升":
 		return `(?:毫升|ml|ML)`
-	case "粒", "片", "袋", "支", "瓶", "丸", "贴", "喷", "滴", "次", "天", "日", "小时", "周", "岁":
+	case "天":
+		return `(?:天|日)`
+	case "粒", "片", "袋", "支", "瓶", "丸", "贴", "喷", "滴", "次", "小时", "周", "岁":
 		return regexp.QuoteMeta(unit)
 	default:
 		return regexp.QuoteMeta(unit)
