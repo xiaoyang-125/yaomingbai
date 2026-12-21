@@ -151,11 +151,26 @@ func VerifyAll(in *Input) map[string]*FieldVerdict {
 
 // FieldVerdict 最终给前端的字段结果
 type FieldVerdict struct {
-	Text    string  `json:"text"`
-	OK      bool    `json:"ok"`
-	Warning string  `json:"warning,omitempty"`
-	Source  string  `json:"source"`
-	KBSim   float64 `json:"kb_sim,omitempty"`
+	Text         string  `json:"text"`
+	OK           bool    `json:"ok"`
+	Warning      string  `json:"warning,omitempty"`
+	Source       string  `json:"source"`
+	KBSim        float64 `json:"kb_sim,omitempty"`
+	SemanticProb float64 `json:"semantic_prob,omitempty"`
+	SemanticOK   *bool   `json:"semantic_ok,omitempty"`
+}
+
+// ApplySemantic 写入第三道语义一致性校验结果（由 pipeline 调用自训 rbt3 模型后回填）。
+// 语义不一致时将该字段判为未通过，并附加【以说明书原文为准】警告。
+func ApplySemantic(v *FieldVerdict, prob float64, consistent bool) {
+	v.SemanticProb = prob
+	v.SemanticOK = &consistent
+	if !consistent {
+		v.OK = false
+		if v.Warning == "" {
+			v.Warning = WarningText
+		}
+	}
 }
 
 func toVerdict(text string, rep *Report, drug *model.DrugManual, kbStandard string) *FieldVerdict {

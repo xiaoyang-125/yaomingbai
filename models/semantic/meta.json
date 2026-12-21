@@ -1,0 +1,5 @@
+{
+  "model_name": "hfl/rbt3",
+  "max_len": 96,
+  "threshold": 0.7
+}

@@ -18,6 +18,10 @@ export interface FieldResult {
   warning?: string
   /** llm = 大模型改写 / kb = 知识库兜底 */
   source: string
+  /** 自训语义模型判定的一致概率 */
+  semantic_prob?: number
+  /** 语义一致性判定结果（undefined = 未判定） */
+  semantic_ok?: boolean
 }
 
 export interface TaskSnapshot {

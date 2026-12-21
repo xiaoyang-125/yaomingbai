@@ -15,7 +15,7 @@
 |---|---|---|---|---|
 | 1 | 数据资产：合成图像数据集（7 类）+ SFT 指令集 + 语义句对集 + 数据集卡 + 实拍目录 | `dataset/` `tools/` | 计数正确、图片可读、按药品分组无泄漏 | ✅ 2026-12-22 |
 | 2 | 模型① 质量判定：装 torch 环境 + MobileNetV3(ImageNet) 迁移学习 + 评测 + 接入流水线拦截 | `models/quality/` `reports/` 流水线改动 | acc/混淆矩阵/loss 曲线；拍糊图被拦截 | ✅ 2026-12-22 |
-| 3 | 模型② 语义判定：hfl/rbt3 句对二分类 + 评测 + 接入 verify 第三道校验 + 前端展示 | `models/semantic/` `reports/` verify/前端改动 | acc/F1；篡改注入被标红 | ⬜ |
+| 3 | 模型② 语义判定：hfl/rbt3 句对二分类 + 评测 + 接入 verify 第三道校验 + 前端展示 | `models/semantic/` `reports/` verify/前端改动 | acc/F1；篡改注入被标红 | ✅ 2026-12-22 |
 | 4 | 模型③ Qwen2.5-0.5B LoRA：说明书→白话 JSON + 评测 + 与 GLM 对比 | `models/qwen-lora/` `reports/` | loss 曲线 + JSON 合法率/耗时对比表 | ⬜ |
 | 5 | 收尾：词典纠错、`eval_all.py` 一键评测、端到端验收 | `reports/final_*` | 本地上传→结果全链路走通 | ⬜ |
 | 6 | 部署：Dockerfile 更新（torch+模型）、腾讯云验证、演示脚本/备用录屏 | `deploy/` | 云上演示走通 | ⬜ |
@@ -82,3 +82,21 @@
 - 端到端实测（PORT=18080）：blur → failed「照片拍糊了…」4.1s；glare → failed「照片有反光…」4.0s；clear → success（药名 板蓝根颗粒）15.1s
 - 备注：8080 被 @kmi 的 node dev 占用，测试临时用 18080；旧 `testdata/images`（12 张旧版合成图）模型置信度低（0.26–0.41）走规则兜底、1 张误拦，演示建议用 `dataset/images` 的图；实拍照片到位后需评估模型在真图上的表现
 - 下一步：Step 3 模型② 语义一致性判定（hfl/rbt3 句对分类 + 接入 verify 第三道校验 + 前端展示）
+
+### Step 3 · 模型② 语义一致性判定（hfl/rbt3 句对分类）
+- 2026-12-22 完成 ✅
+- 环境/脚本：`tools/train_semantic_model.py`（`SEMANTIC_BASE` 默认 hfl/rbt3，10 epoch / batch 16 / lr 2e-5 / max_len 96，MPS 37.8s，阈值由 val sweep 校准为 0.7）
+- 数据集修正：推理时输入是整段字段，原 377 条纯句级样本不泛化（整段篡改漏检）→ `tools/gen_text_datasets.py` 增加字段级样本（`pos_plain` 整段白话改写、`neg_field_*` 整段内单处篡改后改写），N_SEM_PER_CLASS=24 → 共 **679 条**：train 537（正264/负273）、val 46（22/24）、test 96（48/48）；`DATASET_CARD.md` 已同步
+- 训练产物：`models/semantic/`（model.safetensors 154MB、tokenizer、config、meta.json 含 threshold=0.7、max_len=96）；`reports/semantic_metrics.json` + loss/acc 曲线 + 混淆矩阵（`model.safetensors` 154MB 已加入 `.gitignore`，避免超过 GitHub 单文件 100MB 限制；本地文件保留，重训可再生成）
+- 指标（阈值 0.7）：val acc **0.9565**（macro-F1 0.9562）；test acc **0.9375**、macro-F1 **0.9374**（一致类 P 0.977/R 0.896；不一致类 P 0.904/R **0.979**，48 负样本仅漏 1）；整段篡改手工例 prob 0.0236 正确拦截，正常改写 0.84 放行
+- 对照试验（记录用）：377 条纯句级 rbt3 8ep test 0.963 但整段篡改漏检；rbt3 8ep+字段级 0.9167；hfl/chinese-roberta-wwm-ext 5ep 仅 0.875（放弃，模型过大且欠拟合）
+- 接入：
+  - `engine/semantic_verify.py`：stdin `{"items":[{field,a,b}]}` → stdout `{"ok":true,"threshold":0.7,"results":[{field,prob,consistent}]}`，异常返回 `{"ok":false,"error"}` 由 Go 跳过
+  - `internal/semantic/semantic.go`：Runner.Check（60s 超时，取 stdout 末行 JSON）
+  - `internal/verify/verify.go`：FieldVerdict 增 `semantic_prob` / `semantic_ok*`；`ApplySemantic()` 不一致时置 `OK=false` 并补警告文案
+  - `internal/store/taskstore.go`：FieldResult 同步两字段；`internal/config/config.go`：`SemanticScript()`
+  - `internal/pipeline/pipeline.go`：在 4.5 原两道校验之后、转 FieldResult 之前调语义判定（空字段跳过，失败 fail-open 仅打日志）
+  - 前端：`web/src/api/types.ts` 加字段；`FieldBlock.tsx` 在原徽标旁加「✔ 语义一致 0.78」/「⚠ 语义不一致 0.02」徽标
+- 端到端实测（PORT=18080，test/clear/09_clear_0.jpg）：success，drug=板蓝根颗粒；dosage prob=0.7802 语义一致、contraindication prob=0.7838 语义一致；全程 ~21s（语义模型加载约 3s）。注意：本次 GLM 输出的禁忌字段仍出现截断「对本品任何…」，被原实体/知识库校验判 `ok=false`（语义判定认为与原文一致，不影响拦截）→ 后续 Step 5 词典/提示词可优化，语义校验兜住语义级篡改
+- 单测：ApplySemantic 不一致场景 `go test` 通过；脚本对篡改句（一次2粒一日3次 → 每次5片一天1次）输出 prob 0.0098 consistent=false
+- 下一步：Step 4 模型③ Qwen2.5-0.5B-Instruct LoRA SFT（用 `dataset/sft` 300 条）+ 与 GLM-4-Flash 对比实验

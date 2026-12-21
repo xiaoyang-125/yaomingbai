@@ -1,0 +1,342 @@
+{
+  "base_model": "hfl/rbt3",
+  "task": "sentence-pair binary classification (semantic consistency)",
+  "seed": 42,
+  "epochs": 10,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "max_len": 96,
+  "device": "mps",
+  "train_time_sec": 37.8,
+  "split_sizes": {
+    "train": 537,
+    "val": 46,
+    "test": 96
+  },
+  "history": {
+    "train_loss": [
+      0.6856,
+      0.5447,
+      0.3836,
+      0.221,
+      0.1631,
+      0.1338,
+      0.0935,
+      0.1047,
+      0.0885,
+      0.0676
+    ],
+    "val_loss": [
+      0.6229,
+      0.4527,
+      0.3102,
+      0.4378,
+      0.2056,
+      0.1778,
+      0.2067,
+      0.2087,
+      0.2256,
+      0.2249
+    ],
+    "train_acc": [
+      0.5698,
+      0.7449,
+      0.8268,
+      0.9255,
+      0.9385,
+      0.946,
+      0.9665,
+      0.9609,
+      0.959,
+      0.9777
+    ],
+    "val_acc": [
+      0.7826,
+      0.7826,
+      0.8913,
+      0.7826,
+      0.913,
+      0.913,
+      0.913,
+      0.913,
+      0.913,
+      0.913
+    ]
+  },
+  "threshold": 0.7,
+  "val": {
+    "threshold": 0.7,
+    "accuracy": 0.9565,
+    "per_class": {
+      "consistent": {
+        "precision": 1.0,
+        "recall": 0.9091,
+        "f1": 0.9524,
+        "support": 22
+      },
+      "inconsistent": {
+        "precision": 0.9231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "support": 24
+      }
+    },
+    "macro_f1": 0.9562,
+    "confusion_matrix": [
+      [
+        24,
+        0
+      ],
+      [
+        2,
+        20
+      ]
+    ],
+    "confusion_labels": {
+      "rows": [
+        "inconsistent(0)",
+        "consistent(1)"
+      ],
+      "cols": [
+        "pred_0",
+        "pred_1"
+      ]
+    }
+  },
+  "test": {
+    "threshold": 0.7,
+    "accuracy": 0.9375,
+    "per_class": {
+      "consistent": {
+        "precision": 0.9773,
+        "recall": 0.8958,
+        "f1": 0.9348,
+        "support": 48
+      },
+      "inconsistent": {
+        "precision": 0.9038,
+        "recall": 0.9792,
+        "f1": 0.94,
+        "support": 48
+      }
+    },
+    "macro_f1": 0.9374,
+    "confusion_matrix": [
+      [
+        47,
+        1
+      ],
+      [
+        5,
+        43
+      ]
+    ],
+    "confusion_labels": {
+      "rows": [
+        "inconsistent(0)",
+        "consistent(1)"
+      ],
+      "cols": [
+        "pred_0",
+        "pred_1"
+      ]
+    }
+  },
+  "val_threshold_sweep": [
+    {
+      "threshold": 0.3,
+      "accuracy": 0.8913,
+      "per_class": {
+        "consistent": {
+          "precision": 0.8696,
+          "recall": 0.9091,
+          "f1": 0.8889,
+          "support": 22
+        },
+        "inconsistent": {
+          "precision": 0.913,
+          "recall": 0.875,
+          "f1": 0.8936,
+          "support": 24
+        }
+      },
+      "macro_f1": 0.8912,
+      "confusion_matrix": [
+        [
+          21,
+          3
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "confusion_labels": {
+        "rows": [
+          "inconsistent(0)",
+          "consistent(1)"
+        ],
+        "cols": [
+          "pred_0",
+          "pred_1"
+        ]
+      }
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.913,
+      "per_class": {
+        "consistent": {
+          "precision": 0.9091,
+          "recall": 0.9091,
+          "f1": 0.9091,
+          "support": 22
+        },
+        "inconsistent": {
+          "precision": 0.9167,
+          "recall": 0.9167,
+          "f1": 0.9167,
+          "support": 24
+        }
+      },
+      "macro_f1": 0.9129,
+      "confusion_matrix": [
+        [
+          22,
+          2
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "confusion_labels": {
+        "rows": [
+          "inconsistent(0)",
+          "consistent(1)"
+        ],
+        "cols": [
+          "pred_0",
+          "pred_1"
+        ]
+      }
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.913,
+      "per_class": {
+        "consistent": {
+          "precision": 0.9091,
+          "recall": 0.9091,
+          "f1": 0.9091,
+          "support": 22
+        },
+        "inconsistent": {
+          "precision": 0.9167,
+          "recall": 0.9167,
+          "f1": 0.9167,
+          "support": 24
+        }
+      },
+      "macro_f1": 0.9129,
+      "confusion_matrix": [
+        [
+          22,
+          2
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "confusion_labels": {
+        "rows": [
+          "inconsistent(0)",
+          "consistent(1)"
+        ],
+        "cols": [
+          "pred_0",
+          "pred_1"
+        ]
+      }
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.9348,
+      "per_class": {
+        "consistent": {
+          "precision": 0.9524,
+          "recall": 0.9091,
+          "f1": 0.9302,
+          "support": 22
+        },
+        "inconsistent": {
+          "precision": 0.92,
+          "recall": 0.9583,
+          "f1": 0.9388,
+          "support": 24
+        }
+      },
+      "macro_f1": 0.9345,
+      "confusion_matrix": [
+        [
+          23,
+          1
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "confusion_labels": {
+        "rows": [
+          "inconsistent(0)",
+          "consistent(1)"
+        ],
+        "cols": [
+          "pred_0",
+          "pred_1"
+        ]
+      }
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.9565,
+      "per_class": {
+        "consistent": {
+          "precision": 1.0,
+          "recall": 0.9091,
+          "f1": 0.9524,
+          "support": 22
+        },
+        "inconsistent": {
+          "precision": 0.9231,
+          "recall": 1.0,
+          "f1": 0.96,
+          "support": 24
+        }
+      },
+      "macro_f1": 0.9562,
+      "confusion_matrix": [
+        [
+          24,
+          0
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "confusion_labels": {
+        "rows": [
+          "inconsistent(0)",
+          "consistent(1)"
+        ],
+        "cols": [
+          "pred_0",
+          "pred_1"
+        ]
+      }
+    }
+  ]
+}

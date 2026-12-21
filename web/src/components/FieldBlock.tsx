@@ -15,6 +15,13 @@ export function FieldBlock({ field }: Props) {
       <span className={field.ok ? 'badge badge--ok' : 'badge badge--bad'}>
         {field.ok ? '✔ 已核对原文' : '⚠ 与原文有出入'}
       </span>
+      {field.semantic_ok !== undefined && (
+        <span className={field.semantic_ok ? 'badge badge--ok' : 'badge badge--bad'}>
+          {field.semantic_ok
+            ? `✔ 语义一致 ${(field.semantic_prob ?? 0).toFixed(2)}`
+            : `⚠ 语义不一致 ${(field.semantic_prob ?? 0).toFixed(2)}`}
+        </span>
+      )}
 
       <div className={field.ok ? 'key-info' : 'key-info key-info--danger'}>{field.text}</div>
 

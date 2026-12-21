@@ -21,10 +21,12 @@ const (
 
 // FieldResult 单个字段的改写结果与校验标记（对应文档 4.5 输出标记）
 type FieldResult struct {
-	Text    string `json:"text"`              // 通俗化改写后的文本
-	OK      bool   `json:"ok"`                // 防幻觉校验是否通过
-	Warning string `json:"warning,omitempty"` // 校验未通过时的警告文案
-	Source  string `json:"source"`            // 来源：llm=大模型改写 / kb=知识库兜底
+	Text         string  `json:"text"`                    // 通俗化改写后的文本
+	OK           bool    `json:"ok"`                      // 防幻觉校验是否通过
+	Warning      string  `json:"warning,omitempty"`       // 校验未通过时的警告文案
+	Source       string  `json:"source"`                  // 来源：llm=大模型改写 / kb=知识库兜底
+	SemanticProb float64 `json:"semantic_prob,omitempty"` // 自训语义模型判定的一致概率
+	SemanticOK   *bool   `json:"semantic_ok,omitempty"`   // 语义一致性判定结果（nil=未判定）
 }
 
 // TaskState 单个异步任务的完整状态

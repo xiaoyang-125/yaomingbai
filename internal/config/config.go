@@ -74,6 +74,9 @@ func (c *Config) TTSScript() string { return filepath.Join(c.ScriptsDir, "tts_en
 // QualityScript 质量判定脚本绝对路径
 func (c *Config) QualityScript() string { return filepath.Join(c.ScriptsDir, "quality_gate.py") }
 
+// SemanticScript 语义一致性判定脚本绝对路径
+func (c *Config) SemanticScript() string { return filepath.Join(c.ScriptsDir, "semantic_verify.py") }
+
 func getenv(key, def string) string {
 	if v := os.Getenv(key); v != "" {
 		return v

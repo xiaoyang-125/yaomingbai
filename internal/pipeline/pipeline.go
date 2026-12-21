@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"log"
 	"path/filepath"
+	"strings"
 
 	"yaomingbai/internal/config"
 	"yaomingbai/internal/extract"
@@ -16,6 +17,7 @@ import (
 	"yaomingbai/internal/ocr"
 	"yaomingbai/internal/preproc"
 	"yaomingbai/internal/quality"
+	"yaomingbai/internal/semantic"
 	"yaomingbai/internal/store"
 	"yaomingbai/internal/tts"
 	"yaomingbai/internal/verify"
@@ -124,14 +126,38 @@ func (p *Pipeline) Run(task *store.TaskState) {
 		Drug:                drug,
 	})
 
+	// 第三道：语义一致性（自训 hfl/rbt3 句对分类，原文 vs 改写）
+	items := []semantic.Item{}
+	if strings.TrimSpace(dosageRaw) != "" && strings.TrimSpace(llmOut.Dosage) != "" {
+		items = append(items, semantic.Item{Field: "dosage", A: dosageRaw, B: llmOut.Dosage})
+	}
+	if strings.TrimSpace(contraRaw) != "" && strings.TrimSpace(llmOut.Contraindication) != "" {
+		items = append(items, semantic.Item{Field: "contraindication", A: contraRaw, B: llmOut.Contraindication})
+	}
+	runner := &semantic.Runner{Python: p.Cfg.VenvPython, Script: p.Cfg.SemanticScript()}
+	if sresp, err := runner.Check(items); err != nil {
+		// 语义判定属增强步骤：模型不可用时跳过，不阻断主流程
+		log.Printf("[task %s] 语义判定不可用（跳过）: %v", task.ID, err)
+	} else {
+		for _, sr := range sresp.Results {
+			if v, ok := verdicts[sr.Field]; ok {
+				verify.ApplySemantic(v, sr.Prob, sr.Consistent)
+				log.Printf("[task %s] 语义判定 field=%s prob=%.4f consistent=%v threshold=%.2f",
+					task.ID, sr.Field, sr.Prob, sr.Consistent, sresp.Threshold)
+			}
+		}
+	}
+
 	// 转换为前端展示结构（store.FieldResult）
 	taskFields := map[string]*store.FieldResult{}
 	for k, v := range verdicts {
 		taskFields[k] = &store.FieldResult{
-			Text:    v.Text,
-			OK:      v.OK,
-			Warning: v.Warning,
-			Source:  v.Source,
+			Text:         v.Text,
+			OK:           v.OK,
+			Warning:      v.Warning,
+			Source:       v.Source,
+			SemanticProb: v.SemanticProb,
+			SemanticOK:   v.SemanticOK,
 		}
 	}
 
