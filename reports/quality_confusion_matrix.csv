@@ -1,0 +1,8 @@
+true\pred,clear,slant,crumple,dark,glare,occluded,blur
+clear,4,0,0,0,0,0,0
+slant,0,3,0,0,0,0,0
+crumple,2,0,1,0,0,0,0
+dark,0,0,0,3,0,0,0
+glare,0,0,0,0,3,0,0
+occluded,0,0,0,0,0,3,0
+blur,0,0,0,0,0,0,3

@@ -71,6 +71,9 @@ func (c *Config) OCRScript() string { return filepath.Join(c.ScriptsDir, "ocr_en
 // TTSScript TTS 脚本绝对路径
 func (c *Config) TTSScript() string { return filepath.Join(c.ScriptsDir, "tts_engine.py") }
 
+// QualityScript 质量判定脚本绝对路径
+func (c *Config) QualityScript() string { return filepath.Join(c.ScriptsDir, "quality_gate.py") }
+
 func getenv(key, def string) string {
 	if v := os.Getenv(key); v != "" {
 		return v

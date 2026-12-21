@@ -15,6 +15,7 @@ import (
 	"yaomingbai/internal/model"
 	"yaomingbai/internal/ocr"
 	"yaomingbai/internal/preproc"
+	"yaomingbai/internal/quality"
 	"yaomingbai/internal/store"
 	"yaomingbai/internal/tts"
 	"yaomingbai/internal/verify"
@@ -42,6 +43,18 @@ func (p *Pipeline) Run(task *store.TaskState) {
 	}()
 
 	ctx := context.Background()
+
+	// ---- 4.0 图像质量判定（自训 MobileNetV3 迁移学习模型前置拦截）----
+	task.SetStatus(store.StatusPreproc, "正在检查照片质量")
+	gate := &quality.Gate{Python: p.Cfg.VenvPython, Script: p.Cfg.QualityScript()}
+	if q, err := gate.Check(task.RawImagePath); err != nil {
+		// 质量判定属增强步骤：模型不可用时跳过，不阻断主流程
+		log.Printf("[task %s] 质量判定不可用（跳过）: %v", task.ID, err)
+	} else if !q.OK {
+		task.Fail("照片质量不合格", q.Reason)
+		log.Printf("[task %s] 质量判定拦截: label=%s conf=%.3f", task.ID, q.Label, q.Confidence)
+		return
+	}
 
 	// ---- 4.1 图像预处理 ----
 	task.SetStatus(store.StatusPreproc, "正在优化图片清晰度")

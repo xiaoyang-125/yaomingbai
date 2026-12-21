@@ -71,3 +71,14 @@
 - 抽检结论：test 22 张中阳性 10/10 读出核心字段（用法用量/禁忌），阴性 0/12 读出核心字段
 - 待办（用户侧）：组员实拍照片放入 `dataset/real_photos/`（要求见同目录 README.txt），到达后并入测试集
 - 下一步：Step 2 模型① 质量判定（装 torch → MobileNetV3 迁移学习 → 评测 → 接入流水线拦截）
+
+### Step 2 · 模型① 图像质量判定（MobileNetV3-Small 迁移学习）
+- 2026-12-22 完成 ✅
+- 环境：`image-engine` venv 安装 torch 2.16.0 / torchvision 0.29.2 / matplotlib（MPS 可用）
+- 训练：`tools/train_quality_model.py`，ImageNet1K_V1 预训练 MobileNetV3-Small → 7 类；24 epoch / batch 16 / lr 3e-4 / wd 1e-3 / label smoothing 0.05；增强 RandomResizedCrop(0.7–1.0)+水平翻转+旋转4°+亮度对比度抖动；MPS 训练 55.9s
+- 指标：val 7类 acc 1.000；test 7类 acc 0.909（clear/crumple 英文类间互混），**可用/不可用二分类准确率 1.000，阳性放行率 1.000（10/10），阴性拦截率 1.000（12/12）**
+- 产物：`models/quality/quality_mobilenetv3_small.pt`（6.2MB）、`reports/quality_metrics.json`、`quality_loss_curve.png`、`quality_confusion_matrix.png/.csv`
+- 接入：`engine/quality_gate.py`（模型 top1 + 置信度≥0.5 判定；置信度<0.5 时用 Laplacian 方差/亮度规则兜底）；`internal/quality/quality.go`（Go 子进程调用）；`config.QualityScript()`；`pipeline.go` 在 4.1 之前加 4.0 质量判定（失败 fail-open，拦截则 task.Fail("照片质量不合格", 原因)）
+- 端到端实测（PORT=18080）：blur → failed「照片拍糊了…」4.1s；glare → failed「照片有反光…」4.0s；clear → success（药名 板蓝根颗粒）15.1s
+- 备注：8080 被 @kmi 的 node dev 占用，测试临时用 18080；旧 `testdata/images`（12 张旧版合成图）模型置信度低（0.26–0.41）走规则兜底、1 张误拦，演示建议用 `dataset/images` 的图；实拍照片到位后需评估模型在真图上的表现
+- 下一步：Step 3 模型② 语义一致性判定（hfl/rbt3 句对分类 + 接入 verify 第三道校验 + 前端展示）
