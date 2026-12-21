@@ -1,0 +1,73 @@
+# 药明白 · 加训与评测执行计划（12/22–12/25 答辩冲刺）
+
+> 作用：跨轮次的外部记忆。每轮开始先读本文件 → 核对当前步骤产物 → 执行 → 验收 → 更新本文件 → 停下等用户说「继续下一步」。
+
+## 0. 硬约束
+
+- 周五（12/25）早上答辩：腾讯云实机演示 + PPT（老师 6 点：预训练模型 / 数据集（阳性阴性数量、划分、有效数据标准）/ 已完成功能 / 分工 / 创新点 / 总结展望）。
+- PPT 数字一律取自实测产物（`reports/`），不编造。
+- 组员实拍照片稍后放入 `dataset/real_photos/`，**只进测试，不参与训练**。
+- 一轮只做一步（下表 6 步），做完更新本文件第 4 节并停。
+
+## 1. 步骤表
+
+| 步骤 | 内容 | 产出 | 验收标准 | 状态 |
+|---|---|---|---|---|
+| 1 | 数据资产：合成图像数据集（7 类）+ SFT 指令集 + 语义句对集 + 数据集卡 + 实拍目录 | `dataset/` `tools/` | 计数正确、图片可读、按药品分组无泄漏 | ✅ 2026-12-22 |
+| 2 | 模型① 质量判定：装 torch 环境 + MobileNetV3(ImageNet) 迁移学习 + 评测 + 接入流水线拦截 | `models/quality/` `reports/` 流水线改动 | acc/混淆矩阵/loss 曲线；拍糊图被拦截 | ✅ 2026-12-22 |
+| 3 | 模型② 语义判定：hfl/rbt3 句对二分类 + 评测 + 接入 verify 第三道校验 + 前端展示 | `models/semantic/` `reports/` verify/前端改动 | acc/F1；篡改注入被标红 | ⬜ |
+| 4 | 模型③ Qwen2.5-0.5B LoRA：说明书→白话 JSON + 评测 + 与 GLM 对比 | `models/qwen-lora/` `reports/` | loss 曲线 + JSON 合法率/耗时对比表 | ⬜ |
+| 5 | 收尾：词典纠错、`eval_all.py` 一键评测、端到端验收 | `reports/final_*` | 本地上传→结果全链路走通 | ⬜ |
+| 6 | 部署：Dockerfile 更新（torch+模型）、腾讯云验证、演示脚本/备用录屏 | `deploy/` | 云上演示走通 | ⬜ |
+
+## 2. 已定约定（后续步骤直接沿用，不再重议）
+
+### 2.1 目录
+- `dataset/images/{train,val,test}/{class}/{drugIdx}_{class}_{k}.jpg` + `dataset/images/manifest.csv`
+- `dataset/real_photos/` 组员实拍原图（只进测试）
+- `dataset/sft/{train,val,test}.jsonl`：`{instruction, input, output}`，`output` 为 `{"dosage":"...","contraindication":"..."}`（与 `internal/llm/llm.go` 一致）
+- `dataset/semantic/{train,val,test}.jsonl`：`{a, b, label, op}`，a=原文句，b=改写句，label 1 一致 / 0 不一致
+- `dataset/DATASET_CARD.md` 数据集卡（数字由脚本统计生成）
+- `models/{quality,semantic,qwen-lora}/`、`reports/`、`tools/`
+
+### 2.2 图像 7 类与阴阳性
+- 阳性（可识别，应放行）：`clear`、`slant`、`crumple`
+- 阴性（应拦截，提示重拍）：`dark`、`glare`、`occluded`、`blur`
+- 选择理由：slant/crumple 现有预处理可拉平/可识别（OCR 12/12），所以是阳性；dark/glare/occluded/blur 达到人眼阅读不可靠程度
+- 划分：**按药品模板分组**（同一药品的 22 张不跨集），train 药 0–7 / val 药 8 / test 药 9
+- 数据量：10 药 × 22 张 = 220 张（clear 4，其余每类 3）
+
+### 2.3 文本数据
+- SFT：15 药，按药划分 train 0–11 / val 12 / test 13–14；每药 20 条 → 300 条
+- 语义句对：15 药，同划分；正负 1:1（约 420 条）
+- 知识库：现有 15 条 `data/seed_drugs.json`，不再扩充
+
+### 2.4 模型约定
+- ① 质量判定：`torchvision.models.mobilenet_v3_small(weights=IMAGENET1K_V1)` → 7 类分类；输出 top1 类 + 置信度；top1 ∈ {clear,slant,crumple} 放行，否则拦截并按类给文案（过暗/反光/遮挡/模糊）
+- ② 语义判定：`hfl/rbt3` 句对二分类（`[a, b]` pair），输出一致概率；接入 `internal/verify` 作为第三道校验（阈值用验证集校准）
+- ③ LoRA：`Qwen2.5-0.5B-Instruct` + LoRA（r=8，q/v 投影），2–3 epoch；**GLM-4-Flash 保留主链路**，LoRA 作对比基线/离线兜底
+- 训练设备：MPS（Apple M2 Pro 32G），回退 CPU；种子固定 42
+
+### 2.5 既有代码关键位置
+- 预处理 `engine/preprocess.py`（CLAHE）→ OCR `engine/ocr_engine.py` → 抽取 `internal/extract/extractor.go` → LLM `internal/llm/llm.go`（temperature 0.2，JSON 键 dosage/contraindication）→ 校验 `internal/verify/verify.go`（两道：实体对齐 + 知识库覆盖/LCS）→ TTS `engine/tts_engine.py`
+- 流水线 `internal/pipeline/pipeline.go`（OCR<20 字拦截）；状态机 `internal/store/taskstore.go`（pending→preprocessing→ocr_done→llm_done→success/failed）
+- 前端 `web/src/components/{UploadScreen,ProcessingScreen,ResultScreen,ErrorScreen}.tsx`
+- 部署 `deploy/Dockerfile`
+
+## 3. 降级预案
+- LoRA 效果不佳 → 如实作为「GLM vs LoRA 对比实验」讲，不影响主链路
+- 实拍照片拍不到 → 测试集只用合成，PPT 如实写「合成退化数据」
+- 腾讯云部署不顺 → 提前录屏兜底
+
+## 4. 进度日志（每一步完成后追加）
+
+### Step 1 · 数据资产
+- 2026-12-22 完成 ✅
+- 脚本：`tools/gen_image_dataset.py`（220 张，30MB）、`tools/gen_text_datasets.py`（SFT 300 条 + 语义句对 377 条）
+- 数据集卡：`dataset/DATASET_CARD.md`；OCR 抽检：`reports/dataset_ocr_sanity.csv`
+- 图像：阳性 100（clear 40 / slant 30 / crumple 30）、阴性 120（dark/glare/occluded/blur 各 30）；train 176 / val 22 / test 22（按药品分组：train 药0-7、val 药8、test 药9）
+- 文本划分（按药品）：SFT train 240 / val 20 / test 40；语义 train 297 / val 26 / test 54；test 药品 = 藿香正气水、多潘立酮片
+- 调参记录：crumple 位移幅度从 6–14px 降到 1.5–3.0px（原幅度 OCR 读不出，与阳性定义冲突）；dark 亮度压到 0.05–0.10+模糊（原 0.12–0.20 时 OCR 仍能读，与阴性定义冲突）；glare/occluded 加大覆盖范围
+- 抽检结论：test 22 张中阳性 10/10 读出核心字段（用法用量/禁忌），阴性 0/12 读出核心字段
+- 待办（用户侧）：组员实拍照片放入 `dataset/real_photos/`（要求见同目录 README.txt），到达后并入测试集
+- 下一步：Step 2 模型① 质量判定（装 torch → MobileNetV3 迁移学习 → 评测 → 接入流水线拦截）
