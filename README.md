@@ -34,6 +34,11 @@ yaomingbai/
 ├── data/                  # 知识库种子数据
 ├── testdata/              # 测试图片与 OCR 报告
 ├── storage/               # 运行时产物（uploads / audio，已 gitignore）
+├── models/                # 自训模型权重（quality / semantic / qwen-lora）
+├── dataset/               # 图像 / SFT / 语义句对数据集（见 DATASET_CARD.md）
+├── reports/               # 实测指标与图表（final_summary.md 为 PPT 数字来源）
+├── tools/                 # 数据生成 / 模型训练 / 评测脚本
+├── docs/                  # 执行计划、部署手册、演示脚本、PPT 大纲
 ├── deploy/                # Dockerfile + docker-compose
 └── scripts/               # 一键启动脚本
 ```
@@ -101,12 +106,15 @@ npm run dev:mock     # 打开 http://localhost:5173
 
 ## Docker Compose
 
+> 首次构建前需把语义模型权重放到 `models/semantic/model.safetensors`（147MB，未入库）；完整云上部署步骤见 [docs/DEPLOY.md](docs/DEPLOY.md)。
+
 ```bash
 cd deploy
-ZHIPU_API_KEY=你的key docker compose up -d --build
+cp ../.env.example .env      # 填写 ZHIPU_API_KEY
+docker compose up -d --build
 ```
 
-服务：<http://127.0.0.1:8080>，MySQL 数据与运行时产物均已挂卷持久化。
+服务：<http://127.0.0.1:8080>。默认 JSON 知识库，不依赖 MySQL；如需演示 MySQL：`KB_BACKEND=mysql docker compose --profile mysql up -d --build`（`drug_manuals` 表随种子数据自动导入）。
 
 ## 接口
 
@@ -129,10 +137,12 @@ python3 engine/batch_ocr_test.py      # 批量识别，输出 testdata/ocr_repor
 
 | 维度 | 本仓库对应 |
 | --- | --- |
-| 模型参数 | PP-OCRv4（OCR，约 13M）+ GLM-4-Flash（云端受限 JSON 生成） |
-| 数据集 | `testdata/images/`（正常光/暗光/斜角/揉皱）+ `data/seed_drugs.json` |
-| 防幻觉 | `internal/verify/verify.go`：实体对齐 + 知识库实体覆盖/LCS 比对（< 80% 标红），校验前做中文数字归一化（「一粒」→「1粒」）避免同义改写误判 |
+| 模型与训练 | 预训练基座：PP-OCRv4、MobileNetV3-Small（ImageNet）、hfl/rbt3、Qwen2.5-0.5B-Instruct、GLM-4-Flash；**自训 3 个**：图像质量判定（7 类 acc 0.8889、实拍放行 20/20）、语义一致性（规则 test 0.9688 / 真实改写 0.7857 / 数字难负例 18/18）、Qwen LoRA 对比基线（860ms vs GLM 2815ms，数字一致 50%） |
+| 数据集 | `dataset/`（合成图 360 + 实拍 20 + SFT 300 + 语义句对 982），详见 `dataset/DATASET_CARD.md`；知识库 15 条 |
+| 指标汇总 | `reports/final_summary.md`（`image-engine/bin/python engine/eval_all.py` 一键重跑） |
+| 防幻觉 | 三道：`internal/verify/verify.go` 实体对齐 + 知识库覆盖/LCS（< 80% 标红，校验前中文数字归一化）+ 自训语义模型与数字实体护栏（`engine/semantic_verify.py`） |
 | 异步任务流 | `internal/pipeline` + `internal/store`（sync.Map 状态机） |
 | 子进程通信 | `internal/ocr/ocr.go`（Stdin/Stdout JSON 行协议） |
 | 适老化 | `web/src/styles/tokens.css`（正文 24px / 关键 32px / 按钮 64px） |
 | 多端查看 | 移动优先单套布局，桌面浏览器居中同款显示 |
+| 部署 / 演示 / PPT | `deploy/` + `docs/DEPLOY.md`；演示流程 `docs/DEMO_SCRIPT.md`；答辩 PPT 六点大纲 `docs/PPT_OUTLINE.md` |

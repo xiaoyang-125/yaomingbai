@@ -18,7 +18,7 @@
 | 3 | 模型② 语义判定：hfl/rbt3 句对二分类 + 评测 + 接入 verify 第三道校验 + 前端展示 | `models/semantic/` `reports/` verify/前端改动 | acc/F1；篡改注入被标红 | ✅ 2026-12-22 |
 | 4 | 模型③ Qwen2.5-0.5B LoRA：说明书→白话 JSON + 评测 + 与 GLM 对比 | `models/qwen-lora/` `reports/` | loss 曲线 + JSON 合法率/耗时对比表 | ✅ 2026-12-22 |
 | 5 | 收尾：词典纠错、语义真实改写增强+难负例、`eval_all.py` 一键评测、端到端验收 | `reports/final_*` | 本地上传→结果全链路走通 | ✅ 2026-12-22 |
-| 6 | 部署：Dockerfile 更新（torch+模型）、腾讯云验证、演示脚本/备用录屏 | `deploy/` | 云上演示走通 | ⬜ |
+| 6 | 部署：Dockerfile 更新（torch+模型）、腾讯云验证、演示脚本/备用录屏、PPT 六点稿 | `deploy/` `docs/` | 云上演示走通 | 🔶 2026-12-22：配置/演示脚本/PPT 大纲完成；云上实测待服务器信息 |
 
 ## 2. 已定约定（后续步骤直接沿用，不再重议）
 
@@ -190,3 +190,38 @@
 - 遗留：语义模型对真实改写的**正样本召回 0.70**（少数忠实改写仍被判不一致，演示遇到红色徽标可解释为「模型保守，提示以原文为准」）；`2113…` 小字整页 OCR 仍缺标题；seed 知识库与实拍原文的个别表述差异（见 999）留待演示时说明
 - 新增/改动产物：`dataset/semantic/{real,hard}_{train,val,test}.jsonl`、`tools/{gen_semantic_augment,gen_semantic_hardneg,eval_semantic_model,eval_ocr_real}.py`、`engine/eval_all.py`、`reports/{real_photos_ocr,semantic_eval,semantic_eval_baseline,final_summary.*,llm_compare.*}`、`internal/extract/extractor_test.go`
 - 下一步：Step 6 部署与答辩材料（Dockerfile torch+三模型权重、腾讯云实测、演示脚本/备用录屏、PPT 六点稿）；待用户补发 3 张实拍（238b7b… / 62344e… / dbfada…）到位后放 `dataset/real_photos/` 重跑质量与 OCR 评估
+
+### Step 6 · 部署配置 + 演示脚本 + PPT 六点大纲（腾讯云实测待服务器信息）
+- 2026-12-22 进行中 🔶（本机无 Docker、无腾讯云凭证，镜像未实际构建；配置与文档已就绪）
+
+**① 清理收尾**
+- `/usr/bin/find storage/uploads storage/audio -type f -delete`（注意本机 `find` 别名到坏掉的 bfs，需用 `/usr/bin/find`）→ `storage/` 0 文件；`/tmp` 临时脚本已不存在；`git status` 干净无残留改动
+
+**② 部署改造（`deploy/` `.dockerignore`）**
+- `deploy/Dockerfile`：
+  - apt 安装 `libgomp1 libglib2.0-0`（PaddlePaddle 运行时依赖）
+  - 新增 `deploy/requirements.txt`（opencv-python-headless / numpy / edge-tts / paddlepaddle / paddleocr / transformers）；`torch torchvision` 单独从 `https://download.pytorch.org/whl/cpu` 装 CPU 版（避免拉 CUDA 包数 GB）
+  - `COPY models/quality/` + `COPY models/semantic/`，并 `RUN test -s` 断言两个权重存在（缺权重构建直接失败，避免语义校验静默失效）；模型③ Qwen 基座（942MB）与 LoRA 仅离线对比，不打入镜像
+  - `VOLUME ["/root/.paddlex","/root/.paddleocr","/app/storage"]`（PaddleOCR 3.x 缓存在 `~/.paddlex/official_models`，旧 Dockerfile 只挂了 `.paddleocr`）
+  - `ENV SEMANTIC_MODEL_DIR=/app/models/semantic`、`KB_BACKEND=json`；`HEALTHCHECK` 调 `/api/health`
+- `.dockerignore`：新增排除 `dataset/ reports/ tools/ image-engine/ models/qwen-base/ models/qwen-lora/ .git`（模型②权重 147MB 保留在上下文，`data/ engine/ models/quality/ models/semantic/` 必须进入）
+- `deploy/docker-compose.yml`（修了两个既有 bug）：
+  - `build: .` → `build: { context: .., dockerfile: deploy/Dockerfile }`（原写法从 deploy 目录找不到 Dockerfile）
+  - 卷 `/app/uploads` `/app/static` → `/app/storage`（与 `DATA_DIR=/app/storage` 一致）；新增 `paddlex_models:/root/.paddlex`、`paddleocr_models:/root/.paddleocr`
+  - `mysql` 改为 `profiles: ["mysql"]`（默认 `docker compose up -d --build` 只起 app，JSON 知识库；要演示 MySQL 用 `KB_BACKEND=mysql docker compose --profile mysql up -d --build`）
+  - 环境变量 `ZHIPU_API_KEY:-` 等默认值；`deploy/.env`（gitignore 已覆盖）供 compose 变量替换
+- 静态校验：compose YAML 可解析（services app/mysql、4 个 volume、build context 正确）；Dockerfile 所有 COPY 源路径存在；**未实际执行 `docker build`**（本机 `docker` 未安装）
+
+**③ 答辩文档（新增 3 份 + README 更新）**
+- `docs/DEPLOY.md`：服务器要求（2C4G 起、放行 8080）、Docker 安装/国内镜像源、权重上传（本地 tar semantic → scp → 服务器解压）、`deploy/.env`、构建启动、5 步验收（health/首页/公网/上传端到端/语义自检）、排障表、MySQL profile、无 Docker 裸机应急、待用户提供项
+- `docs/DEMO_SCRIPT.md`：5–8 分钟演示脚本 —— 场景一正常流程（咽炎片 `1cd4…`，备选谷维素 `e274…`、999 感冒灵 `e9e244…`）、场景二拍糊拦截（`09_blur_0.jpg`）、场景三语义/数字护栏终端演示；前 30 分钟检查清单、备用录屏清单、异常话术表、时间压缩删减顺序。**前端实际文案已按代码核对**（按钮「📷 拍照识药」「从相册选择」选图即上传；处理中是转圈+阶段文案而非步骤条；徽标「✔ 已核对原文 / ⚠ 与原文有出入 / ✔ 语义一致 0.xx」；失败页「重新拍照」）
+- `docs/PPT_OUTLINE.md`：14 页大纲，覆盖老师 6 点（预训练模型 5 个基座 + 3 个自训；数据集阴阳性/划分/有效数据标准；已完成功能与端到端验收；分工表；创新点 4 条；总结展望），所有数字取自 `reports/final_summary.md` 与 `DATASET_CARD.md`，附图表素材索引与 Q&A 预备
+- `README.md`：更新 Docker Compose 段（权重前置 + 指向 DEPLOY.md + mysql profile）、目录结构补 models/dataset/reports/tools/docs、答辩口径速查换为自训模型/实测数字
+- 实测校验演示命令（语义校验）：忠实改写 prob 0.9803 consistent=true；篡改「一次2粒一日3次→每次5片一天1次」prob 0.0059 false；LoRA 难负例「一日3-4次→每天三次」prob 0.2504 false（与 DEMO_SCRIPT 记录一致）
+
+**④ 待确认 / 遗留**
+- 腾讯云：服务器 IP、SSH 用户与登录方式（密钥/密码）、服务器是否已装 Docker（本机无 `~/.ssh/config` 主机与 `~/.tccli`）
+- 云端需上传 `models/semantic/model.safetensors`（147MB，未入库；`models/quality` 与 `qwen-lora` 已入库）
+- PPT 分工表按 2026-12-21 拟定（杨可儿 / 谢小青 / 商晶怡），需按实际核对；LoRA 训练归属谁需确认
+- 待办：云上实测验收 → 录制备用录屏（`yaomingbai-demo.mp4`）→ 生成 PPT 文件（大纲已有）
+- 仍待补 3 张实拍（`238b7b…`、`62344e…`、`dbfada…`）到位后入 `dataset/real_photos/` 重跑 `tools/eval_quality_real.py`、`tools/eval_ocr_real.py`

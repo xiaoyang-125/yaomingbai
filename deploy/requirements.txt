@@ -1,0 +1,8 @@
+# 药明白 Python 图像/文本引擎依赖
+# 不含 torch / torchvision：由 deploy/Dockerfile 单独从 PyTorch CPU 源安装（体积小、不拉 CUDA）
+opencv-python-headless
+numpy
+edge-tts
+paddlepaddle
+paddleocr
+transformers

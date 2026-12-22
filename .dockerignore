@@ -4,6 +4,14 @@ node_modules
 bin
 storage
 testdata
+dataset
+reports
+tools
+image-engine
+models/qwen-base
+models/qwen-lora
 .env
 .DS_Store
 __pycache__
+*.pyc
+.git
