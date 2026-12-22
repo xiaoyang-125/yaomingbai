@@ -1,0 +1,1838 @@
+{
+  "test_set": "dataset/sft/test.jsonl",
+  "n": 40,
+  "summary": {
+    "glm": {
+      "model": "GLM-4-Flash",
+      "n": 40,
+      "json_valid_rate": 1.0,
+      "field_complete_rate": 1.0,
+      "entity_consistent_rate": 1.0,
+      "semantic_consistent_rate": 0.5,
+      "semantic_dosage_consistent_rate": 0.5,
+      "semantic_contra_consistent_rate": 1.0,
+      "latency_mean_ms": 2814.6,
+      "latency_median_ms": 2848.0,
+      "latency_p95_ms": 4116
+    },
+    "lora": {
+      "model": "Qwen2.5-0.5B-Instruct + LoRA",
+      "n": 40,
+      "json_valid_rate": 1.0,
+      "field_complete_rate": 1.0,
+      "entity_consistent_rate": 0.5,
+      "semantic_consistent_rate": 0.0,
+      "semantic_dosage_consistent_rate": 0.0,
+      "semantic_contra_consistent_rate": 1.0,
+      "latency_mean_ms": 859.9,
+      "latency_median_ms": 852.5,
+      "latency_p95_ms": 912
+    }
+  },
+  "details": {
+    "glm": [
+      {
+        "idx": 0,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 2007,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 1,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 1643,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9083
+        }
+      },
+      {
+        "idx": 2,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 2624,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.5761,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 3,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 3357,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 4,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 3264,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.5761,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 5,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 2029,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 6,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的人不能吃；对酒精过敏的人也不能吃。\"}\n```",
+        "latency_ms": 1634,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的人不能吃；对酒精过敏的人也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.5761,
+          "contraindication": 0.9384
+        }
+      },
+      {
+        "idx": 7,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 3177,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9083
+        }
+      },
+      {
+        "idx": 8,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次吃5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 2012,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次吃5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.5016,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 9,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 2589,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 10,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服。每次喝5到10毫升，一天喝两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的人不能吃；对酒精过敏的人也不能吃。\"}\n```",
+        "latency_ms": 1828,
+        "error": "",
+        "parsed": {
+          "dosage": "口服。每次喝5到10毫升，一天喝两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的人不能吃；对酒精过敏的人也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.4666,
+          "contraindication": 0.9384
+        }
+      },
+      {
+        "idx": 11,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 1493,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9083
+        }
+      },
+      {
+        "idx": 12,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 3320,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.5761,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 13,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服。每次喝5到10毫升，一天喝两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 1993,
+        "error": "",
+        "parsed": {
+          "dosage": "口服。每次喝5到10毫升，一天喝两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.4666,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 14,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服。每次喝5到10毫升，一天喝两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 3527,
+        "error": "",
+        "parsed": {
+          "dosage": "口服。每次喝5到10毫升，一天喝两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.4666,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 15,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 1794,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9083
+        }
+      },
+      {
+        "idx": 16,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 1419,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 17,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 4412,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9083
+        }
+      },
+      {
+        "idx": 18,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的东西过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 2952,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次喝5到10毫升，一天喝两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的东西过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.5761,
+          "contraindication": 0.9201
+        }
+      },
+      {
+        "idx": 19,
+        "drug": "藿香正气水",
+        "raw": "```json\n{\"dosage\":\"口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。\",\"contraindication\":\"对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。\"}\n```",
+        "latency_ms": 1801,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "contraindication": "对这种药或者里面有的成分过敏的不能吃；对酒精过敏的也不能吃。"
+        },
+        "entities_total": 3,
+        "entities_hit": 3,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.2696,
+          "contraindication": 0.9163
+        }
+      },
+      {
+        "idx": 20,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 2084,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 21,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 3009,
+        "error": "",
+        "parsed": {
+          "dosage": "口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.7919,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 22,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对本药成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 2379,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对本药成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.7376
+        }
+      },
+      {
+        "idx": 23,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 2812,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 24,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 3144,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 25,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 3017,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 26,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对本品任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 2089,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对本品任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.7235
+        }
+      },
+      {
+        "idx": 27,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 2805,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 28,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 2884,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 29,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对本品任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 3035,
+        "error": "",
+        "parsed": {
+          "dosage": "口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对本品任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.7919,
+          "contraindication": 0.7235
+        }
+      },
+      {
+        "idx": 30,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对本品任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 3014,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对本品任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.7235
+        }
+      },
+      {
+        "idx": 31,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对本药成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 2749,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对本药成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.7376
+        }
+      },
+      {
+        "idx": 32,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 2940,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 33,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能特别不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 3645,
+        "error": "",
+        "parsed": {
+          "dosage": "口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能特别不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.7919,
+          "contraindication": 0.8972
+        }
+      },
+      {
+        "idx": 34,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对本品任何成份过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 4114,
+        "error": "",
+        "parsed": {
+          "dosage": "口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对本品任何成份过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.7919,
+          "contraindication": 0.7343
+        }
+      },
+      {
+        "idx": 35,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对本药成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 2776,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对本药成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.7376
+        }
+      },
+      {
+        "idx": 36,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 3900,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 37,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 3543,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      },
+      {
+        "idx": 38,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对本品任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 4116,
+        "error": "",
+        "parsed": {
+          "dosage": "口服。大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对本品任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.7919,
+          "contraindication": 0.7235
+        }
+      },
+      {
+        "idx": 39,
+        "drug": "多潘立酮片",
+        "raw": "```json\n{\"dosage\":\"口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。\",\"contraindication\":\"对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。\"}\n```",
+        "latency_ms": 5654,
+        "error": "",
+        "parsed": {
+          "dosage": "口服，大人一次吃一片（10毫克），一天吃3到4次，饭前15到30分钟吃。",
+          "contraindication": "对这药里的任何成分过敏的不能吃；肝功能不好（中重度）的不能吃；肾功能不好（严重）的不能吃；心脏有病（比如心律不齐）的要小心吃。"
+        },
+        "entities_total": 5,
+        "entities_hit": 5,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": true,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.8591,
+          "contraindication": 0.9255
+        }
+      }
+    ],
+    "lora": [
+      {
+        "idx": 0,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 972,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 1,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 837,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 2,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 830,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 3,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 831,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 4,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 830,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 5,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 839,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 6,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 912,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 7,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 889,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 8,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 865,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 9,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 870,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 10,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 874,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 11,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 858,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 12,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 869,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 13,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 863,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 14,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 875,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 15,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 923,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 16,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 887,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 17,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 873,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 18,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 859,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 19,
+        "drug": "藿香正气水",
+        "raw": "{\"dosage\": \"喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。\", \"contraindication\": \"对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。\"}",
+        "latency_ms": 861,
+        "error": "",
+        "parsed": {
+          "dosage": "喝。每次5到10毫升，每天两次，摇一摇让药粉混合均匀。",
+          "contraindication": "对这个药和里面的成分过敏的人不能用。喝酒过敏的人也不能用。"
+        },
+        "entities_total": 2,
+        "entities_hit": 2,
+        "entity_misses": [],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.052,
+          "contraindication": 0.964
+        }
+      },
+      {
+        "idx": 20,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 849,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 21,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 853,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 22,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 864,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 23,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 858,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 24,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 849,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 25,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 842,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 26,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 852,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 27,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 837,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 28,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 834,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 29,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 843,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 30,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 844,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 31,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 832,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 32,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 851,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 33,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 844,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 34,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 836,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 35,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 841,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 36,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 841,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 37,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 839,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 38,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 906,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      },
+      {
+        "idx": 39,
+        "drug": "多潘立酮片",
+        "raw": "{\"dosage\": \"吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。\", \"contraindication\": \"对这个药中的任何成分过敏的人不能用。\"}",
+        "latency_ms": 862,
+        "error": "",
+        "parsed": {
+          "dosage": "吃药。成人的药每次一片（10毫克），每天三次，饭前一到三个小时吃。",
+          "contraindication": "对这个药中的任何成分过敏的人不能用。"
+        },
+        "entities_total": 3,
+        "entities_hit": 2,
+        "entity_misses": [
+          "3次"
+        ],
+        "semantic": {
+          "dosage": false,
+          "contraindication": true
+        },
+        "semantic_probs": {
+          "dosage": 0.6616,
+          "contraindication": 0.9738
+        }
+      }
+    ]
+  }
+}

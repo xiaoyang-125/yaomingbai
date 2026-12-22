@@ -1,0 +1,25 @@
+{
+  "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "base_local_dir": "models/qwen-base",
+  "method": "LoRA (peft)",
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "lora_target_modules": [
+    "q_proj",
+    "v_proj"
+  ],
+  "trainable_params": 540672,
+  "total_params": 494573440,
+  "epochs": 3,
+  "batch_size": 2,
+  "grad_accum": 8,
+  "lr": 0.0001,
+  "max_len": 384,
+  "seed": 42,
+  "best_val_loss": 0.8501,
+  "test_loss": 0.8905,
+  "test_token_acc": 0.7736,
+  "train_time_sec": 448.4,
+  "device": "cpu"
+}

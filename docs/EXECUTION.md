@@ -16,7 +16,7 @@
 | 1 | 数据资产：合成图像数据集（7 类）+ SFT 指令集 + 语义句对集 + 数据集卡 + 实拍目录 | `dataset/` `tools/` | 计数正确、图片可读、按药品分组无泄漏 | ✅ 2026-12-22 |
 | 2 | 模型① 质量判定：装 torch 环境 + MobileNetV3(ImageNet) 迁移学习 + 评测 + 接入流水线拦截；v2 真实域增强重训 | `models/quality/` `reports/` 流水线改动 | acc/混淆矩阵/loss 曲线；拍糊图被拦截；实拍放行 20/20 | ✅ 2026-12-22 |
 | 3 | 模型② 语义判定：hfl/rbt3 句对二分类 + 评测 + 接入 verify 第三道校验 + 前端展示 | `models/semantic/` `reports/` verify/前端改动 | acc/F1；篡改注入被标红 | ✅ 2026-12-22 |
-| 4 | 模型③ Qwen2.5-0.5B LoRA：说明书→白话 JSON + 评测 + 与 GLM 对比 | `models/qwen-lora/` `reports/` | loss 曲线 + JSON 合法率/耗时对比表 | ⬜ |
+| 4 | 模型③ Qwen2.5-0.5B LoRA：说明书→白话 JSON + 评测 + 与 GLM 对比 | `models/qwen-lora/` `reports/` | loss 曲线 + JSON 合法率/耗时对比表 | ✅ 2026-12-22 |
 | 5 | 收尾：词典纠错、`eval_all.py` 一键评测、端到端验收 | `reports/final_*` | 本地上传→结果全链路走通 | ⬜ |
 | 6 | 部署：Dockerfile 更新（torch+模型）、腾讯云验证、演示脚本/备用录屏 | `deploy/` | 云上演示走通 | ⬜ |
 
@@ -119,3 +119,32 @@
 - 端到端实测（PORT=18080，test/clear/09_clear_0.jpg）：success，drug=板蓝根颗粒；dosage prob=0.7802 语义一致、contraindication prob=0.7838 语义一致；全程 ~21s（语义模型加载约 3s）。注意：本次 GLM 输出的禁忌字段仍出现截断「对本品任何…」，被原实体/知识库校验判 `ok=false`（语义判定认为与原文一致，不影响拦截）→ 后续 Step 5 词典/提示词可优化，语义校验兜住语义级篡改
 - 单测：ApplySemantic 不一致场景 `go test` 通过；脚本对篡改句（一次2粒一日3次 → 每次5片一天1次）输出 prob 0.0098 consistent=false
 - 下一步：Step 4 模型③ Qwen2.5-0.5B-Instruct LoRA SFT（用 `dataset/sft` 300 条）+ 与 GLM-4-Flash 对比实验
+
+### Step 4 · 模型③ Qwen2.5-0.5B-Instruct + LoRA SFT（说明书→白话 JSON）
+- 2026-12-22 完成 ✅
+- 数据：`dataset/sft/{train,val,test}.jsonl` 300 条（train 240 / val 20 / test 40，按药品分组：train 药0–11 / val 药12 / test 药13–14；input 有 4 种样式，含冒号标注/无标注/OCR 分行；实测 token 长度 223–331）
+- 训练：`tools/train_qwen_lora.py`，基座 `Qwen/Qwen2.5-0.5B-Instruct`（`models/qwen-base/` 由 ModelScope 镜像下载），LoRA r=8 / alpha=16 / dropout=0.05 / 目标 q_proj,v_proj，可训练参数 540,672（占 0.109%）
+- 超参：3 epoch / batch 2 × 梯度累积 8（有效 batch 16）/ lr 1e-4 cosine + 5% warmup / wd 0.01 / max_len 384 / clip 1.0 / seed 42；仅对 assistant 段 token 算 loss（先取 assistant 位置隐状态再经 lm_head 投影，避免整序列×151936 词表张量）
+- 设备踩坑：MPS 上 0.5B fp32 反传间歇触发看门狗（`Impacting Interactivity`，batch4 与 batch2 均复现于 iter 20–30），amp fp16 更差；改 CPU 8 线程训练（单步 ~1.2s，MPS 0.9s，仅慢约 1/3）稳定跑完，总耗时 **448.4s**
+- 训练曲线：train loss 1.4155→1.0283→0.9004；val loss 1.0368→0.8800→**0.8501**；val token acc（assistant 段）0.783→0.813→0.815；**test loss 0.8905 / test token acc 0.7736**（teacher forcing，仅 assistant 段）
+- 产物：`models/qwen-lora/`（adapter_config.json + adapter_model.safetensors 2.1MB + tokenizer + meta.json，共 13MB）、`reports/qwen_lora_metrics.json`、`reports/qwen_lora_loss_curve.png`
+- 推理脚本：`engine/local_llm.py`（stdin `{dosage,contraindication}` → stdout `{ok,dosage,contraindication,latency_ms}`；单测输出「吃药。每次吃两粒，每天三次。 / 孕妇不能用。」约 0.6–1.0s，MPS 推理正常）
+- 对比评测：`tools/eval_llm_compare.py`（GLM-4-Flash = 线上主链路 vs LoRA，test 40 条）→ `reports/llm_compare.{json,csv,md}`；每题 GLM 调线上 API（glm-4-flash，temp 0.2），指标：JSON 合法率 / 字段完整率 / 数字单位与原文一致率（中文数字先归一，单位别名 mg↔毫克 / g↔克 / ml↔毫升 / 日↔天）/ 语义一致率（调用自训 rbt3 `engine/semantic_verify.py`）/ 耗时
+- 对比结果（test 40 条）：
+
+| 指标 | GLM-4-Flash（主链路） | Qwen2.5-0.5B + LoRA（自训） |
+|---|---|---|
+| JSON 合法率 | 100% | 100% |
+| 字段完整率 | 100% | 100% |
+| 数字/单位与原文一致率 | 100% | 50% |
+| 语义一致率（整体） | 50% | 0% |
+| 语义一致率（用法用量） | 50% | 0% |
+| 语义一致率（禁忌） | 100% | 100% |
+| 平均耗时 | 2815 ms | 860 ms |
+| 中位耗时 | 2848 ms | 852 ms |
+
+- 关键发现（Step 5 要处理）：
+  1. **语义模型对真实大模型改写泛化不足（假阴性）**：GLM 改写忠实（如藿香正气水「一次5-10毫升，一日2次，用时摇匀」→「每次5到10毫升，一天吃两次，喝之前要摇一摇」）但 rbt3 给 prob 0.27 判不一致，用法用量一致率仅 50%，中位 prob 0.68 压在阈值 0.7 附近 → 原因：语义训练集正样本仍是规则 `plain()` 的白话改写（保留「5-10」「一日2次」原格式），真实 LLM 的「5到10 / 一天两次 / 用时摇匀→喝之前要摇一摇」属域外改写。**影响线上演示：真实 GLM 输出有约一半会被第三道校验标红** → Step 5 用真实改写增强语义训练集（用 GLM 对 train 药生成改写作为正样本 + 对改写再篡改构造硬负样本）后重训并重新校准阈值
+  2. **LoRA 小模型快但保真差**：JSON/字段 100%、耗时只有 GLM 的 1/3.3（0.86s），但数字/单位一致率仅 50%——典型错误：多潘立酮片「一日3-4次，饭前15-30分钟服用」被改成「每天三次，饭前一到三个小时吃」（数字被编造/范围丢失，test 中该药多例），以及语义校验把这些失真判为不一致（用法用量一致率 0%）→ 说明小模型必须配合实体校验+语义校验兜底，主链路保持 GLM-4-Flash、LoRA 作离线兜底/对比基线的约定不变
+- 评测脚本修正记录：首版 `split_input` 只认「【用法用量原文】」样式（只覆盖 10/40），改用知识库原文包含匹配取回原文（40/40）；`window_contains` 基线也做中文数字归一；LoRA/GLM 调用改为先取 raw 文本再解析（保留不合法输出原文）；新增 `--rescore`（复用已有输出只重算指标）与 `--lora-only`
+- 下一步：Step 5 收尾 —— ① 语义训练集真实改写增强 + 重训（修上面第 1 点）② 词典纠错（感置→感冒 / 禁总→禁忌 / 大使→大便 / C藏→贮藏）③ `GuessDrugName` 修复 + 实拍 OCR 漏行调优 ④ `engine/eval_all.py` 一键评测 ⑤ 端到端验收；之后 Step 6 部署（Dockerfile 加 torch + 三个模型权重路径、腾讯云验证、演示脚本/录屏、PPT 6 点稿）

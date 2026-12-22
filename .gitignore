@@ -30,3 +30,6 @@ image-engine/
 
 # 大体积模型权重（154MB 超过 GitHub 单文件 100MB 限制；可用 tools/train_semantic_model.py 重训生成，约 40s）
 models/semantic/model.safetensors
+
+# 基座大模型权重（942MB，超 GitHub 限制；可由 ModelScope 重新下载，见 tools/train_qwen_lora.py）
+models/qwen-base/

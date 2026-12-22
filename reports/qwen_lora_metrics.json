@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "base_local_dir": "models/qwen-base",
+    "method": "LoRA (peft)",
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "trainable_params": 540672,
+    "total_params": 494573440,
+    "epochs": 3,
+    "batch_size": 2,
+    "grad_accum": 8,
+    "lr": 0.0001,
+    "max_len": 384,
+    "seed": 42,
+    "best_val_loss": 0.8501,
+    "test_loss": 0.8905,
+    "test_token_acc": 0.7736,
+    "train_time_sec": 448.4,
+    "device": "cpu"
+  },
+  "history": {
+    "train_loss": [
+      1.4155,
+      1.0283,
+      0.9004
+    ],
+    "val_loss": [
+      1.0368,
+      0.88,
+      0.8501
+    ],
+    "val_token_acc": [
+      0.783,
+      0.8128,
+      0.8153
+    ],
+    "lr": [
+      7.909e-05,
+      2.714e-05,
+      0.0
+    ]
+  },
+  "split_sizes": {
+    "train": 240,
+    "val": 20,
+    "test": 40
+  }
+}
