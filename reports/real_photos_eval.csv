@@ -1,0 +1,21 @@
+﻿file,gt,quality_pass,pred_label,confidence,usable_prob,ocr_chars,ocr_avg_score,ocr_has_dosage,ocr_has_contra,note
+01ba4a34c1ea5cf837f6d3b5f4b00624.jpg,positive,1,slant,0.4207,0.9051,812,0.969,1,1,快克 复方氨酚烷胺胶囊（正面整页）
+0880509025a2b24cac8ccd8b98a2e489.jpg,positive,1,crumple,0.4004,0.7764,855,0.936,1,1,小快克 小儿氨酚黄那敏颗粒（正面整页）
+1bb45d9ff06b7329021927271e8418f8.jpg,positive,1,slant,0.4173,0.6511,1223,0.84,0,1,桉柠蒎肠溶胶囊 切诺（正面整页，右上角手指轻遮）
+1cd492110d54d57fca5b5fc295083f07.jpg,positive,1,crumple,0.5223,0.8369,513,0.958,0,1,咽炎片（正面整页）
+2113db1d7b1e1880145f60c221956398.jpg,positive,1,crumple,0.6372,0.8062,809,0.545,1,0,盐酸左氧氟沙星片（正面整页，字体小）
+50b824b0ae9207b2692015be7b24927a.jpg,positive,1,crumple,0.7225,0.9642,666,0.807,1,1,氯雷他定片（正面整页）
+7a33ddf46a21ccbecaaae4bd09fa0553.jpg,positive,1,crumple,0.387,0.7079,1298,0.648,0,0,盐酸左氧氟沙星片（第2页，密排小字）
+7bb5f9270752d2a786bbf011147268f2.jpg,positive,1,slant,0.4929,0.8896,1087,0.712,1,1,对乙酰氨基酚缓释片 泰诺林（正面整页）
+7d1d6f2559dddbc6ffe53b471277f527.jpg,positive,1,crumple,0.3778,0.7148,794,0.861,0,0,布洛芬缓释胶囊（注意事项页）
+7d7c78b99879260413c0586491416666.jpg,positive,1,crumple,0.6184,0.797,2432,0.742,1,1,洛索洛芬钠片（正面整页）
+7e447de254ad72af45e7a4b10a8fd946.jpg,positive,1,crumple,0.5164,0.7776,401,0.974,0,1,益母草颗粒（正面整页，轻微揉皱）
+7e97009c3cdfdc16f294430f34858161.jpg,positive,1,crumple,0.3991,0.9082,1409,0.884,1,1,桉柠蒎肠溶胶囊（正面整页）
+8d7338626556194616c68128e5237ebf.jpg,positive,1,crumple,0.5604,0.902,492,0.668,0,0,氯雷他定片（第2页）
+9e5008e879a790bf9babe4c86a625aff.jpg,positive,1,crumple,0.6836,0.894,2929,0.82,0,1,洛索洛芬钠片（第2页）
+a8095168ad0828aaf2d76f30920db834.jpg,positive,1,clear,0.7096,0.9271,794,0.973,1,1,连花清瘟胶囊（正面整页）
+c2036bb2eae21920325b2c056e63b7df.jpg,positive,1,slant,0.4381,0.6003,898,0.393,0,0,复方口服避孕药说明书（第2页，密排小字）
+e26ef77d8e67b78e7af73277647c1fdb.jpg,positive,1,crumple,0.6007,0.7251,1348,0.951,1,1,感康 复方氨酚烷胺片（药盒+正面整页）
+e27461b59f505bf9ad16f1045d8aaa88.jpg,positive,1,crumple,0.7665,0.918,370,0.91,0,1,谷维素片（正面整页）
+e60cd4cefc8ca33fce3a2603024c51c9.jpg,positive,1,slant,0.2799,0.5758,715,0.911,1,1,牛黄解毒片（正面整页，桌面背景）
+e9e244cfcdeef764de5cd3ef94707b19.jpg,positive,1,crumple,0.3996,0.868,601,0.932,1,1,999 感冒灵颗粒（正面整页）
