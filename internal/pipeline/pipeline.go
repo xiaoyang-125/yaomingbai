@@ -85,6 +85,9 @@ func (p *Pipeline) Run(task *store.TaskState) {
 	}
 	task.SetStatus(store.StatusOCRDone, "文字识别完成，正在理解内容")
 
+	// OCR 形近字纠错（感置→感冒 / 禁总→禁忌 / 大使→大便 / C藏→贮藏）
+	text = extract.CorrectOCR(text)
+
 	// ---- 4.3 正则特征抽取（原文基准） ----
 	fields := extract.Extract(text)
 	task.SetInternal("", text, fields)

@@ -17,7 +17,7 @@
 | 2 | 模型① 质量判定：装 torch 环境 + MobileNetV3(ImageNet) 迁移学习 + 评测 + 接入流水线拦截；v2 真实域增强重训 | `models/quality/` `reports/` 流水线改动 | acc/混淆矩阵/loss 曲线；拍糊图被拦截；实拍放行 20/20 | ✅ 2026-12-22 |
 | 3 | 模型② 语义判定：hfl/rbt3 句对二分类 + 评测 + 接入 verify 第三道校验 + 前端展示 | `models/semantic/` `reports/` verify/前端改动 | acc/F1；篡改注入被标红 | ✅ 2026-12-22 |
 | 4 | 模型③ Qwen2.5-0.5B LoRA：说明书→白话 JSON + 评测 + 与 GLM 对比 | `models/qwen-lora/` `reports/` | loss 曲线 + JSON 合法率/耗时对比表 | ✅ 2026-12-22 |
-| 5 | 收尾：词典纠错、`eval_all.py` 一键评测、端到端验收 | `reports/final_*` | 本地上传→结果全链路走通 | ⬜ |
+| 5 | 收尾：词典纠错、语义真实改写增强+难负例、`eval_all.py` 一键评测、端到端验收 | `reports/final_*` | 本地上传→结果全链路走通 | ✅ 2026-12-22 |
 | 6 | 部署：Dockerfile 更新（torch+模型）、腾讯云验证、演示脚本/备用录屏 | `deploy/` | 云上演示走通 | ⬜ |
 
 ## 2. 已定约定（后续步骤直接沿用，不再重议）
@@ -148,3 +148,45 @@
   2. **LoRA 小模型快但保真差**：JSON/字段 100%、耗时只有 GLM 的 1/3.3（0.86s），但数字/单位一致率仅 50%——典型错误：多潘立酮片「一日3-4次，饭前15-30分钟服用」被改成「每天三次，饭前一到三个小时吃」（数字被编造/范围丢失，test 中该药多例），以及语义校验把这些失真判为不一致（用法用量一致率 0%）→ 说明小模型必须配合实体校验+语义校验兜底，主链路保持 GLM-4-Flash、LoRA 作离线兜底/对比基线的约定不变
 - 评测脚本修正记录：首版 `split_input` 只认「【用法用量原文】」样式（只覆盖 10/40），改用知识库原文包含匹配取回原文（40/40）；`window_contains` 基线也做中文数字归一；LoRA/GLM 调用改为先取 raw 文本再解析（保留不合法输出原文）；新增 `--rescore`（复用已有输出只重算指标）与 `--lora-only`
 - 下一步：Step 5 收尾 —— ① 语义训练集真实改写增强 + 重训（修上面第 1 点）② 词典纠错（感置→感冒 / 禁总→禁忌 / 大使→大便 / C藏→贮藏）③ `GuessDrugName` 修复 + 实拍 OCR 漏行调优 ④ `engine/eval_all.py` 一键评测 ⑤ 端到端验收；之后 Step 6 部署（Dockerfile 加 torch + 三个模型权重路径、腾讯云验证、演示脚本/录屏、PPT 6 点稿）
+
+### Step 5 · 收尾：OCR/抽取/语义增强 + 一键评测 + 端到端验收
+- 2026-12-22 完成 ✅
+- 清理与提交：删除 `engine/__pycache__`、`tools/__pycache__`、`testdata/images/_proc`（可由 `engine/batch_ocr_test.py` 重新生成）、清空 `storage/{uploads,audio,server.log}`，`git push origin main` 完成
+
+**① OCR / 抽取修复**
+- `engine/ocr_engine.py`：检测阈值降低（`text_det_box_thresh=0.35`、`text_det_thresh=0.15`、长边 960）召回实拍小字行；`order_lines` 行聚类容差改为自适应（中位行高 × 0.5，限 14–28px），修复倾斜拍摄同一行标题与正文错位（999 感冒灵「一次10克…」排到【用法用量】之前）与「【禁」「忌】」被拆行导致标题颠倒
+- `internal/extract/extractor.go`：`drug_name` 支持嵌套标签（【药品名称】通用名称：感冒灵颗粒）；`GuessDrugName` 增加「XX说明书」标题兜底；`CorrectOCR` 新增 禁 最/禁最→禁忌 等形近字纠错；板块标题/截断正则兼容半角 `[]`（OCR 常把【不良反应】识别成 [不良反应]，此前导致「不良反应」整段并入用法用量）；新增用法用量首行前移回看兜底（标题前最近一句剂量描述拼回）；`keepDosageSentences` 过滤串入用法用量段的警示/备注句（如「量用药会导致肝肾功能异常。」）
+- 单测：`internal/extract/extractor_test.go` 新增 2 个用例（半角方括号截断、标题前剂量回看），`go test ./...` 通过；`go build -o bin/yaomingbai ./cmd/server` 成功
+- 20 张实拍 OCR 复测（`tools/eval_ocr_real.py` → `reports/real_photos_ocr.json`）：读出「用法用量」14/20、「禁忌」15/20、两者都有 14/20、平均字符 1420.5（旧约 950）。仍缺：`2113…` 盐酸左氧氟沙星（整页小字）用法用量/禁忌、`7d7c…` 洛索洛芬钠用法用量
+
+**② 语义模型真实改写增强（消融实验）**
+- `tools/gen_semantic_augment.py`：用 GLM-4-Flash（temperature 0.7，与线上同提示词）对 15 药改写做正样本、对篡改后原文再改写做硬负样本，均做 `entity_consistent`/`valid_hard_negative` 校验过滤 → `dataset/semantic/real_{train,val,test}.jsonl`：144（正 107/负 37）/ 9（正 7/负 2）/ 28（正 20/负 8）
+- `tools/gen_semantic_hardneg.py`：基于真实改写正样本程序化篡改数字/频次/时长（如「一日两次→一天三次」「5-10→5-11」「一到三个小时」），校验新旧原文实体冲突 → `dataset/semantic/hard_{train,val,test}.jsonl`：98 / 6 / 18
+- `tools/train_semantic_model.py`：训练集 = 规则 537 + real 144 + hard 98 = **779**（val 61）；`SEMANTIC_MAX_LEN=128`；验证集 macro-F1 并列平台取**下限阈值**（0.65，减少对合法改写的误拦）
+- `engine/semantic_verify.py`：新增确定性**数字实体护栏**（`_extract_entities` 支持范围写法 `3-4次 → {3次,4次}`、中文数字与「一到三个小时」归一、单位别名 mg/ml/日→毫克/毫升/天），`consistent = 模型 prob ≥ 阈值 AND 改写数值实体都在原文`，返回新增 `model_ok`/`entity_ok`
+- 消融（同一测试集，`reports/semantic_eval*.json`）：
+
+| 训练数据（阈值） | 规则 test acc / macro-F1 | 真实改写 test acc / macro-F1 | 真实改写 一致召回 / 不一致召回 | 数字难负例 test |
+|---|---|---|---|---|
+| 规则 537（baseline，0.70） | 0.9375 / 0.9374 | 0.6786 / 0.6199 | 0.75 / 0.50 | — |
+| +真实改写 144（0.70） | 0.9375 / 0.9374 | 0.7857 / 0.7754 | 0.70 / 1.00 | — |
+| +真实改写+数字难负例 98（最终，0.65） | **0.9688 / 0.9688** | **0.7857 / 0.7754** | **0.70 / 1.00** | **18/18 拦截** |
+
+  - 最终 `test_real_all`（真实改写 28 + 难负例 18 = 46 条）：acc 0.8696、macro-F1 0.86（一致召回 0.70、不一致召回 1.00）
+  - 曾试「同义数字写法变体正样本增强」：真实改写正召回升到 0.75 但负召回掉到 0.50（模型变宽容），已回退
+- `tools/eval_llm_compare.py --rescore`（新语义模型 + 实体护栏重算，复用已有 GLM/LoRA 原始输出）→ `reports/llm_compare.{json,csv,md}`：GLM 语义一致 50%（用量 50% / 禁忌 100%）；LoRA 语义一致 **0%**（用量 0% / 禁忌 100%）；数字/单位一致率 GLM 100% vs LoRA 50%——护栏把 LoRA 编造的「一日3-4次 → 每天三次、15-30分钟 → 一到三个小时」拦下
+
+**③ 一键评测**
+- `engine/eval_all.py`：默认重跑 `tools/eval_quality_real.py` + `tools/eval_semantic_model.py` 并汇总所有 `reports/*.json` → `reports/final_summary.md`、`reports/final_summary.json`（PPT 数字唯一来源）；`--with-ocr` / `--with-llm` 可选追加。已运行通过（见 `reports/final_summary.md`）
+
+**④ 端到端验收（PORT=18080，新二进制 + 新 OCR + 新语义模型）**
+| 用例 | 结果 |
+|---|---|
+| 实拍 999 感冒灵 `e9e244…` | success；drug=感冒灵颗粒、kb_hit=true；语义 dosage 0.957 / contraindication 0.981 均一致；因 seed 知识库 dosage 无「10克」且禁忌为节选，KB 比对给 ok=false +【以说明书原文为准】 |
+| 实拍 咽炎片 `1cd4…` | success；drug=咽炎片；dosage 语义 0.975、contraindication 0.957，两字段 **ok=true** |
+| 实拍 谷维素片 `e274…` | success；drug=谷维素片；dosage 语义 0.982、contraindication 0.772，两字段 **ok=true** |
+| 模糊图 `09_blur_0.jpg` | failed「照片拍糊了，请拿稳手机、对准焦点后重拍」；质量模型拦截 label=blur conf=0.977 |
+
+- 遗留：语义模型对真实改写的**正样本召回 0.70**（少数忠实改写仍被判不一致，演示遇到红色徽标可解释为「模型保守，提示以原文为准」）；`2113…` 小字整页 OCR 仍缺标题；seed 知识库与实拍原文的个别表述差异（见 999）留待演示时说明
+- 新增/改动产物：`dataset/semantic/{real,hard}_{train,val,test}.jsonl`、`tools/{gen_semantic_augment,gen_semantic_hardneg,eval_semantic_model,eval_ocr_real}.py`、`engine/eval_all.py`、`reports/{real_photos_ocr,semantic_eval,semantic_eval_baseline,final_summary.*,llm_compare.*}`、`internal/extract/extractor_test.go`
+- 下一步：Step 6 部署与答辩材料（Dockerfile torch+三模型权重、腾讯云实测、演示脚本/备用录屏、PPT 六点稿）；待用户补发 3 张实拍（238b7b… / 62344e… / dbfada…）到位后放 `dataset/real_photos/` 重跑质量与 OCR 评估

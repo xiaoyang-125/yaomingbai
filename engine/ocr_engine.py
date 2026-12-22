@@ -36,6 +36,8 @@ def build_engine():
     try:
         # paddleocr >= 3.x
         # enable_mkldnn=False 规避 paddle 3.x PIR + oneDNN 的 ArrayAttribute 转换 bug
+        # 实拍说明书字号小、行距密：默认检测阈值会漏掉「用法用量」「禁忌」整行（20 张实拍中 4 张正面整页漏识），
+        # 降低检测框阈值（默认 0.6/0.3 → 0.35/0.15）并固定检测长边 960 后 4 张全部召回，见 reports/real_photos_ocr.json
         _engine = PaddleOCR(
             ocr_version="PP-OCRv4",
             lang="ch",
@@ -43,6 +45,10 @@ def build_engine():
             use_doc_unwarping=False,
             use_textline_orientation=False,
             enable_mkldnn=False,
+            text_det_limit_side_len=960,
+            text_det_limit_type="max",
+            text_det_box_thresh=0.35,
+            text_det_thresh=0.15,
         )
     except TypeError:
         # paddleocr 2.x
@@ -87,10 +93,42 @@ def recognize(image_path):
                 box, (text, score) = item[0], item[1]
                 lines.append({"text": text, "score": round(float(score), 4), "box": _box_to_list(box)})
 
-    # 按版面顺序（top 坐标）拼接全文
-    lines.sort(key=lambda l: (l["box"][0][1] if l["box"] else 0, l["box"][0][0] if l["box"] else 0))
+    lines = order_lines(lines)
     fulltext = " ".join(l["text"] for l in lines)
     return fulltext, lines
+
+
+def order_lines(lines, tol=None):
+    """按阅读顺序排序：先按 top 坐标分行，同一行内（top 差 ≤ tol 像素）再按 x 排序。
+
+    实拍检测会把「【禁」「忌】…」拆成两个框，两框 top 差 1–2px，若严格按 (y, x) 排序
+    会把「忌】」排到「【禁」前面导致板块标题被拆散，抽取器匹配不到「禁忌」；
+    倾斜拍摄时同一行的标题与正文 top 差可达 15px（999 感冒灵「一次10克…」排到【用法用量】之前），
+    故容差按行高自适应（中位行高 × 0.5，且不小于 14px）。
+    """
+    def _pt(l):
+        box = l.get("box") or []
+        return (box[0][0], box[0][1]) if box else (0, 0)
+
+    if tol is None:
+        heights = sorted(min(max(p[1] for p in l.get("box") or [[0, 0]]) - min(p[1] for p in l.get("box") or [[0, 0]]),
+                              80) for l in lines if l.get("box"))
+        med = heights[len(heights) // 2] if heights else 0
+        tol = max(14, int(round(med * 0.5)))
+        tol = min(tol, 28)
+
+    lines = sorted(lines, key=lambda l: (_pt(l)[1], _pt(l)[0]))
+    ordered, i = [], 0
+    while i < len(lines):
+        y0 = _pt(lines[i])[1]
+        row, j = [lines[i]], i + 1
+        while j < len(lines) and _pt(lines[j])[1] - y0 <= tol:
+            row.append(lines[j])
+            j += 1
+        row.sort(key=lambda l: _pt(l)[0])
+        ordered.extend(row)
+        i = j
+    return ordered
 
 
 def main():

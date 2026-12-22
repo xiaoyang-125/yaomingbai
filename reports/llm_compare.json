@@ -49,8 +49,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9163
+          "dosage": 0.0075,
+          "contraindication": 0.9924
         }
       },
       {
@@ -71,8 +71,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9083
+          "dosage": 0.0075,
+          "contraindication": 0.9939
         }
       },
       {
@@ -93,8 +93,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.5761,
-          "contraindication": 0.9163
+          "dosage": 0.0099,
+          "contraindication": 0.9924
         }
       },
       {
@@ -115,8 +115,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9163
+          "dosage": 0.0075,
+          "contraindication": 0.9924
         }
       },
       {
@@ -137,8 +137,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.5761,
-          "contraindication": 0.9163
+          "dosage": 0.0099,
+          "contraindication": 0.9924
         }
       },
       {
@@ -159,8 +159,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9163
+          "dosage": 0.0075,
+          "contraindication": 0.9924
         }
       },
       {
@@ -181,8 +181,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.5761,
-          "contraindication": 0.9384
+          "dosage": 0.0099,
+          "contraindication": 0.993
         }
       },
       {
@@ -203,8 +203,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9083
+          "dosage": 0.0075,
+          "contraindication": 0.9939
         }
       },
       {
@@ -225,8 +225,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.5016,
-          "contraindication": 0.9163
+          "dosage": 0.0111,
+          "contraindication": 0.9924
         }
       },
       {
@@ -247,8 +247,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9163
+          "dosage": 0.0075,
+          "contraindication": 0.9924
         }
       },
       {
@@ -269,8 +269,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.4666,
-          "contraindication": 0.9384
+          "dosage": 0.0098,
+          "contraindication": 0.993
         }
       },
       {
@@ -291,8 +291,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9083
+          "dosage": 0.0075,
+          "contraindication": 0.9939
         }
       },
       {
@@ -313,8 +313,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.5761,
-          "contraindication": 0.9163
+          "dosage": 0.0099,
+          "contraindication": 0.9924
         }
       },
       {
@@ -335,8 +335,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.4666,
-          "contraindication": 0.9163
+          "dosage": 0.0098,
+          "contraindication": 0.9924
         }
       },
       {
@@ -357,8 +357,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.4666,
-          "contraindication": 0.9163
+          "dosage": 0.0098,
+          "contraindication": 0.9924
         }
       },
       {
@@ -379,8 +379,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9083
+          "dosage": 0.0075,
+          "contraindication": 0.9939
         }
       },
       {
@@ -401,8 +401,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9163
+          "dosage": 0.0075,
+          "contraindication": 0.9924
         }
       },
       {
@@ -423,8 +423,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9083
+          "dosage": 0.0075,
+          "contraindication": 0.9939
         }
       },
       {
@@ -445,8 +445,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.5761,
-          "contraindication": 0.9201
+          "dosage": 0.0099,
+          "contraindication": 0.9933
         }
       },
       {
@@ -467,8 +467,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.2696,
-          "contraindication": 0.9163
+          "dosage": 0.0075,
+          "contraindication": 0.9924
         }
       },
       {
@@ -489,8 +489,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       },
       {
@@ -511,8 +511,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.7919,
-          "contraindication": 0.9255
+          "dosage": 0.7319,
+          "contraindication": 0.9935
         }
       },
       {
@@ -533,8 +533,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.7376
+          "dosage": 0.6741,
+          "contraindication": 0.9698
         }
       },
       {
@@ -555,8 +555,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       },
       {
@@ -577,8 +577,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       },
       {
@@ -599,8 +599,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       },
       {
@@ -621,8 +621,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.7235
+          "dosage": 0.6741,
+          "contraindication": 0.9725
         }
       },
       {
@@ -643,8 +643,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       },
       {
@@ -665,8 +665,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       },
       {
@@ -687,8 +687,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.7919,
-          "contraindication": 0.7235
+          "dosage": 0.7319,
+          "contraindication": 0.9761
         }
       },
       {
@@ -709,8 +709,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.7235
+          "dosage": 0.6741,
+          "contraindication": 0.9725
         }
       },
       {
@@ -731,8 +731,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.7376
+          "dosage": 0.6741,
+          "contraindication": 0.9698
         }
       },
       {
@@ -753,8 +753,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       },
       {
@@ -775,8 +775,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.7919,
-          "contraindication": 0.8972
+          "dosage": 0.7319,
+          "contraindication": 0.9937
         }
       },
       {
@@ -797,8 +797,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.7919,
-          "contraindication": 0.7343
+          "dosage": 0.7319,
+          "contraindication": 0.976
         }
       },
       {
@@ -819,8 +819,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.7376
+          "dosage": 0.6741,
+          "contraindication": 0.9698
         }
       },
       {
@@ -841,8 +841,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       },
       {
@@ -863,8 +863,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       },
       {
@@ -885,8 +885,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.7919,
-          "contraindication": 0.7235
+          "dosage": 0.7319,
+          "contraindication": 0.9761
         }
       },
       {
@@ -907,8 +907,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.8591,
-          "contraindication": 0.9255
+          "dosage": 0.6741,
+          "contraindication": 0.9935
         }
       }
     ],
@@ -931,8 +931,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -953,8 +953,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -975,8 +975,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -997,8 +997,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1019,8 +1019,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1041,8 +1041,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1063,8 +1063,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1085,8 +1085,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1107,8 +1107,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1129,8 +1129,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1151,8 +1151,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1173,8 +1173,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1195,8 +1195,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1217,8 +1217,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1239,8 +1239,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1261,8 +1261,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1283,8 +1283,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1305,8 +1305,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1327,8 +1327,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1349,8 +1349,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.052,
-          "contraindication": 0.964
+          "dosage": 0.0059,
+          "contraindication": 0.9925
         }
       },
       {
@@ -1373,8 +1373,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1397,8 +1397,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1421,8 +1421,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1445,8 +1445,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1469,8 +1469,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1493,8 +1493,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1517,8 +1517,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1541,8 +1541,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1565,8 +1565,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1589,8 +1589,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1613,8 +1613,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1637,8 +1637,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1661,8 +1661,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1685,8 +1685,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1709,8 +1709,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1733,8 +1733,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1757,8 +1757,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1781,8 +1781,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1805,8 +1805,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       },
       {
@@ -1829,8 +1829,8 @@
           "contraindication": true
         },
         "semantic_probs": {
-          "dosage": 0.6616,
-          "contraindication": 0.9738
+          "dosage": 0.7787,
+          "contraindication": 0.9946
         }
       }
     ]

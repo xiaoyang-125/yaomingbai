@@ -1,0 +1,191 @@
+{
+  "script": "engine/ocr_engine.py（PP-OCRv4 + text_det_box_thresh=0.35 / text_det_thresh=0.15 / limit_side_len=960）",
+  "n": 20,
+  "has_dosage": 14,
+  "has_contra": 15,
+  "has_both": 14,
+  "avg_chars": 1420.5,
+  "avg_time_sec": 17.7,
+  "per_file": [
+    {
+      "file": "01ba4a34c1ea5cf837f6d3b5f4b00624.jpg",
+      "chars": 1737,
+      "avg_score": 0.975,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 17.0
+    },
+    {
+      "file": "0880509025a2b24cac8ccd8b98a2e489.jpg",
+      "chars": 1307,
+      "avg_score": 0.933,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 16.2
+    },
+    {
+      "file": "1bb45d9ff06b7329021927271e8418f8.jpg",
+      "chars": 1486,
+      "avg_score": 0.951,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 15.2
+    },
+    {
+      "file": "1cd492110d54d57fca5b5fc295083f07.jpg",
+      "chars": 954,
+      "avg_score": 0.94,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 10.8
+    },
+    {
+      "file": "2113db1d7b1e1880145f60c221956398.jpg",
+      "chars": 1811,
+      "avg_score": 0.763,
+      "has_dosage": 0,
+      "has_contra": 0,
+      "has_drug_name_label": 1,
+      "time_sec": 26.6
+    },
+    {
+      "file": "50b824b0ae9207b2692015be7b24927a.jpg",
+      "chars": 681,
+      "avg_score": 0.976,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 9.3
+    },
+    {
+      "file": "7a33ddf46a21ccbecaaae4bd09fa0553.jpg",
+      "chars": 1434,
+      "avg_score": 0.422,
+      "has_dosage": 0,
+      "has_contra": 0,
+      "has_drug_name_label": 0,
+      "time_sec": 31.8
+    },
+    {
+      "file": "7bb5f9270752d2a786bbf011147268f2.jpg",
+      "chars": 1592,
+      "avg_score": 0.894,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 16.1
+    },
+    {
+      "file": "7d1d6f2559dddbc6ffe53b471277f527.jpg",
+      "chars": 1948,
+      "avg_score": 0.968,
+      "has_dosage": 0,
+      "has_contra": 0,
+      "has_drug_name_label": 0,
+      "time_sec": 22.2
+    },
+    {
+      "file": "7d7c78b99879260413c0586491416666.jpg",
+      "chars": 2374,
+      "avg_score": 0.922,
+      "has_dosage": 0,
+      "has_contra": 1,
+      "has_drug_name_label": 0,
+      "time_sec": 30.1
+    },
+    {
+      "file": "7e447de254ad72af45e7a4b10a8fd946.jpg",
+      "chars": 874,
+      "avg_score": 0.98,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 10.6
+    },
+    {
+      "file": "7e97009c3cdfdc16f294430f34858161.jpg",
+      "chars": 1607,
+      "avg_score": 0.959,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 18.5
+    },
+    {
+      "file": "8d7338626556194616c68128e5237ebf.jpg",
+      "chars": 599,
+      "avg_score": 0.966,
+      "has_dosage": 0,
+      "has_contra": 0,
+      "has_drug_name_label": 0,
+      "time_sec": 8.1
+    },
+    {
+      "file": "9e5008e879a790bf9babe4c86a625aff.jpg",
+      "chars": 2883,
+      "avg_score": 0.95,
+      "has_dosage": 0,
+      "has_contra": 0,
+      "has_drug_name_label": 0,
+      "time_sec": 31.4
+    },
+    {
+      "file": "a8095168ad0828aaf2d76f30920db834.jpg",
+      "chars": 1155,
+      "avg_score": 0.976,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 12.6
+    },
+    {
+      "file": "c2036bb2eae21920325b2c056e63b7df.jpg",
+      "chars": 1531,
+      "avg_score": 0.629,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 0,
+      "time_sec": 24.8
+    },
+    {
+      "file": "e26ef77d8e67b78e7af73277647c1fdb.jpg",
+      "chars": 1465,
+      "avg_score": 0.979,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 16.1
+    },
+    {
+      "file": "e27461b59f505bf9ad16f1045d8aaa88.jpg",
+      "chars": 846,
+      "avg_score": 0.948,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 10.6
+    },
+    {
+      "file": "e60cd4cefc8ca33fce3a2603024c51c9.jpg",
+      "chars": 1086,
+      "avg_score": 0.935,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 12.5
+    },
+    {
+      "file": "e9e244cfcdeef764de5cd3ef94707b19.jpg",
+      "chars": 1040,
+      "avg_score": 0.968,
+      "has_dosage": 1,
+      "has_contra": 1,
+      "has_drug_name_label": 1,
+      "time_sec": 12.7
+    }
+  ]
+}

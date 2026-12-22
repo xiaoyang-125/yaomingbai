@@ -3,7 +3,9 @@
 Step 3 模型② 语义一致性判定：中文预训练模型 hfl/rbt3 -> 句对二分类
 
 任务：给定 (a=说明书原文, b=模型改写/疑似篡改文本)，判断语义是否一致
-数据：dataset/semantic/{train,val,test}.jsonl（按药品划分，无泄漏）
+数据：dataset/semantic/{train,val,test}.jsonl（规则模板构造，按药品划分，无泄漏）
+     + dataset/semantic/real_{train,val,test}.jsonl（Step 5：真实 GLM 改写正样本 + 篡改后再改写硬负样本）
+测试同时报告：合成规则测试集（test）与真实改写测试集（real_test）
 产出：
   models/semantic/                         微调后的权重 + tokenizer
   reports/semantic_metrics.json            指标（acc / P,R,F1 / 混乱矩阵 / 阈值）
@@ -36,7 +38,7 @@ SEED = 42
 EPOCHS = int(os.environ.get("SEMANTIC_EPOCHS", "10"))
 BATCH = 16
 LR = 2e-5
-MAX_LEN = 96
+MAX_LEN = int(os.environ.get("SEMANTIC_MAX_LEN", "128"))
 
 
 def set_seed(seed=SEED):
@@ -64,6 +66,14 @@ def load_base_model():
 
 def load_split(name):
     with open(os.path.join(DATA_DIR, name + ".jsonl"), encoding="utf-8") as f:
+        return [json.loads(l) for l in f if l.strip()]
+
+
+def load_optional(name):
+    p = os.path.join(DATA_DIR, name + ".jsonl")
+    if not os.path.exists(p):
+        return []
+    with open(p, encoding="utf-8") as f:
         return [json.loads(l) for l in f if l.strip()]
 
 
@@ -160,8 +170,14 @@ def main():
 
     tok = AutoTokenizer.from_pretrained(MODEL_NAME)
     model = load_base_model()
-    train_rows, val_rows, test_rows = load_split("train"), load_split("val"), load_split("test")
-    print("train/val/test:", len(train_rows), len(val_rows), len(test_rows))
+    base_train, base_val, test_rows = load_split("train"), load_split("val"), load_split("test")
+    real_train, real_val, real_test = load_optional("real_train"), load_optional("real_val"), load_optional("real_test")
+    hard_train, hard_val, hard_test = load_optional("hard_train"), load_optional("hard_val"), load_optional("hard_test")
+    train_rows = base_train + real_train + hard_train
+    val_rows = base_val + real_val + hard_val
+    print("train/val/test:", len(train_rows), len(val_rows), len(test_rows),
+          "| real train/val/test:", len(real_train), len(real_val), len(real_test),
+          "| hard train/val/test:", len(hard_train), len(hard_val), len(hard_test))
 
     g = torch.Generator(); g.manual_seed(SEED)
     dl_train = DataLoader(PairDataset(train_rows, tok), batch_size=BATCH, shuffle=True, generator=g)
@@ -212,13 +228,30 @@ def main():
             best_state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
 
     model.load_state_dict(best_state); model.to(device)
-    # 验证集校准阈值（0.3–0.7 扫描，macro-F1 优先）
+    # 验证集校准阈值（0.3–0.8 扫描，macro-F1 优先）
     vp, vt = predict_probs(model, dl_val, device)
-    cands = [metrics_at(vp, vt, t) for t in (0.3, 0.4, 0.5, 0.6, 0.7)]
-    best_val = max(cands, key=lambda m: (m["macro_f1"], m["accuracy"]))
+    cands = [metrics_at(vp, vt, t) for t in (0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8)]
+    # 多个阈值 macro-F1 并列时取并列平台的下限：验证集指标完全相同，低阈值对合法改写误拦更少
+    best_f1 = max(m["macro_f1"] for m in cands)
+    top = [m for m in cands if m["macro_f1"] >= best_f1 - 1e-9]
+    top.sort(key=lambda m: m["threshold"])
+    best_val = top[0]
     threshold = best_val["threshold"]
     tp, tt = predict_probs(model, dl_test, device)
     test_m = metrics_at(tp, tt, threshold)
+    real_m, hard_m, real_all_m = None, None, None
+    if real_test or hard_test:
+        if real_test:
+            dl_real = DataLoader(PairDataset(real_test, tok), batch_size=BATCH)
+            rp, rt = predict_probs(model, dl_real, device)
+            real_m = metrics_at(rp, rt, threshold)
+        if hard_test:
+            dl_hard = DataLoader(PairDataset(hard_test, tok), batch_size=BATCH)
+            hp, ht = predict_probs(model, dl_hard, device)
+            hard_m = metrics_at(hp, ht, threshold)
+        dl_all = DataLoader(PairDataset(real_test + hard_test, tok), batch_size=BATCH)
+        ap, at = predict_probs(model, dl_all, device)
+        real_all_m = metrics_at(ap, at, threshold)
 
     vectorizer = {"model_name": MODEL_NAME, "max_len": MAX_LEN, "threshold": threshold}
     model.save_pretrained(OUT_DIR)
@@ -230,11 +263,22 @@ def main():
         "base_model": MODEL_NAME, "task": "sentence-pair binary classification (semantic consistency)",
         "seed": SEED, "epochs": EPOCHS, "batch_size": BATCH, "lr": LR, "max_len": MAX_LEN,
         "device": device, "train_time_sec": round(time.time() - t0, 1),
-        "split_sizes": {"train": len(train_rows), "val": len(val_rows), "test": len(test_rows)},
+        "split_sizes": {"train": len(train_rows), "val": len(val_rows), "test": len(test_rows),
+                        "real_train": len(real_train), "real_val": len(real_val), "real_test": len(real_test),
+                        "hard_train": len(hard_train), "hard_val": len(hard_val), "hard_test": len(hard_test)},
+        "data_sources": {"train": "semantic/train.jsonl + real_train.jsonl + hard_train.jsonl",
+                         "val": "semantic/val.jsonl + real_val.jsonl + hard_val.jsonl",
+                         "test": "semantic/test.jsonl（规则模板）",
+                         "test_real": "semantic/real_test.jsonl（真实 GLM 改写正/负样本）",
+                         "test_hard": "semantic/hard_test.jsonl（真实改写数字篡改难负例）",
+                         "test_real_all": "real_test.jsonl + hard_test.jsonl"},
         "history": hist,
         "threshold": threshold,
         "val": best_val,
         "test": test_m,
+        "test_real": real_m,
+        "test_hard": hard_m,
+        "test_real_all": real_all_m,
         "val_threshold_sweep": cands,
     }
     with open(os.path.join(REPORT_DIR, "semantic_metrics.json"), "w", encoding="utf-8") as f:
@@ -242,6 +286,8 @@ def main():
 
     plot_loss(hist, os.path.join(REPORT_DIR, "semantic_loss_curve.png"))
     plot_cm(test_m["confusion_matrix"], os.path.join(REPORT_DIR, "semantic_confusion_matrix.png"))
+    if real_all_m:
+        plot_cm(real_all_m["confusion_matrix"], os.path.join(REPORT_DIR, "semantic_confusion_matrix_real.png"))
 
     print("\n=== VAL (threshold=%s) ===" % threshold)
     print("acc:", best_val["accuracy"], "macro_f1:", best_val["macro_f1"], best_val["per_class"])
@@ -249,6 +295,14 @@ def main():
     print("acc:", test_m["accuracy"], "macro_f1:", test_m["macro_f1"])
     print("per_class:", json.dumps(test_m["per_class"], ensure_ascii=False))
     print("confusion:", test_m["confusion_matrix"])
+    for label, m, n in (("TEST (real GLM rewrites)", real_m, len(real_test)),
+                        ("TEST (hard negatives)", hard_m, len(hard_test)),
+                        ("TEST (real + hard, all)", real_all_m, len(real_test) + len(hard_test))):
+        if m:
+            print("=== %s, n=%d ===" % (label, n))
+            print("acc:", m["accuracy"], "macro_f1:", m["macro_f1"])
+            print("per_class:", json.dumps(m["per_class"], ensure_ascii=False))
+            print("confusion:", m["confusion_matrix"])
     print("saved:", OUT_DIR)
 
 

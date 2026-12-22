@@ -1,0 +1,414 @@
+{
+  "dataset": {
+    "images": {
+      "total": 360,
+      "train": 288,
+      "val": 36,
+      "test": 36,
+      "classes": {
+        "occluded": 50,
+        "slant": 50,
+        "crumple": 50,
+        "clear": 60,
+        "blur": 50,
+        "dark": 50,
+        "glare": 50
+      },
+      "positive": 160,
+      "negative": 200
+    },
+    "real_photos": 20,
+    "sft": {
+      "train": 240,
+      "val": 20,
+      "test": 40
+    },
+    "semantic": {
+      "train": 537,
+      "val": 46,
+      "test": 96,
+      "real_train": 144,
+      "real_val": 9,
+      "real_test": 28,
+      "hard_train": 98,
+      "hard_val": 6,
+      "hard_test": 18
+    }
+  },
+  "quality": {
+    "test": {
+      "accuracy": 0.8889,
+      "binary_accuracy": 1.0,
+      "positive_pass_rate": 1.0,
+      "negative_intercept_rate": 1.0
+    },
+    "real_photos": {
+      "pass": 20,
+      "n": 20,
+      "pass_rate": 1.0
+    }
+  },
+  "semantic": {
+    "threshold": 0.65,
+    "max_len": 128,
+    "test_rule": {
+      "n": 96,
+      "accuracy": 0.9688,
+      "macro_f1": 0.9688,
+      "per_class": {
+        "consistent": {
+          "precision": 0.9787,
+          "recall": 0.9583,
+          "f1": 0.9684,
+          "support": 48
+        },
+        "inconsistent": {
+          "precision": 0.9592,
+          "recall": 0.9792,
+          "f1": 0.9691,
+          "support": 48
+        }
+      },
+      "confusion_matrix": [
+        [
+          47,
+          1
+        ],
+        [
+          2,
+          46
+        ]
+      ],
+      "confusion_labels": {
+        "rows": [
+          "inconsistent(0)",
+          "consistent(1)"
+        ],
+        "cols": [
+          "pred_0",
+          "pred_1"
+        ]
+      },
+      "errors": [
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0216,
+          "drug": "藿香正气水",
+          "a": "一次5-10毫升",
+          "b": "一次5-十毫升",
+          "op": "pos_cn_num"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.023,
+          "drug": "多潘立酮片",
+          "a": "一日3-4次",
+          "b": "一日3-四次",
+          "op": "pos_cn_num"
+        },
+        {
+          "label": 0,
+          "pred": 1,
+          "prob": 0.9892,
+          "drug": "多潘立酮片",
+          "a": "对本品任何成份过敏者禁用；中重度肝功能不全者禁用；严重肾功能不全者禁用；心脏疾病患者（如心律失常）慎用。",
+          "b": "对这款药任何成分过敏的人千万不能用；中重度肝不好者不能用；严重肾不好者不能用；心脏有毛病的人（如心跳不齐）放心用。",
+          "op": "neg_field_neg_flip"
+        }
+      ]
+    },
+    "test_real": {
+      "n": 28,
+      "accuracy": 0.7857,
+      "macro_f1": 0.7754,
+      "per_class": {
+        "consistent": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235,
+          "support": 20
+        },
+        "inconsistent": {
+          "precision": 0.5714,
+          "recall": 1.0,
+          "f1": 0.7273,
+          "support": 8
+        }
+      },
+      "confusion_matrix": [
+        [
+          8,
+          0
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "confusion_labels": {
+        "rows": [
+          "inconsistent(0)",
+          "consistent(1)"
+        ],
+        "cols": [
+          "pred_0",
+          "pred_1"
+        ]
+      },
+      "errors": [
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0071,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服，每次5到10毫升，每天吃两次，喝之前要摇一摇。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0107,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服。每次吃5到10毫升，每天吃两次，喝之前摇一摇。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0111,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服，每次吃5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0071,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服，每次5到10毫升，一天吃两次，吃之前摇一摇。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0094,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服。每次喝5到10毫升，每天喝两次，喝之前要摇匀。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0075,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "op": "real_glm_pos"
+        }
+      ]
+    },
+    "test_hard": {
+      "n": 18,
+      "accuracy": 1.0,
+      "macro_f1": 0.5,
+      "per_class": {
+        "consistent": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "inconsistent": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 18
+        }
+      },
+      "confusion_matrix": [
+        [
+          18,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "confusion_labels": {
+        "rows": [
+          "inconsistent(0)",
+          "consistent(1)"
+        ],
+        "cols": [
+          "pred_0",
+          "pred_1"
+        ]
+      },
+      "errors": []
+    },
+    "test_real_all": {
+      "n": 46,
+      "accuracy": 0.8696,
+      "macro_f1": 0.86,
+      "per_class": {
+        "consistent": {
+          "precision": 1.0,
+          "recall": 0.7,
+          "f1": 0.8235,
+          "support": 20
+        },
+        "inconsistent": {
+          "precision": 0.8125,
+          "recall": 1.0,
+          "f1": 0.8966,
+          "support": 26
+        }
+      },
+      "confusion_matrix": [
+        [
+          26,
+          0
+        ],
+        [
+          6,
+          14
+        ]
+      ],
+      "confusion_labels": {
+        "rows": [
+          "inconsistent(0)",
+          "consistent(1)"
+        ],
+        "cols": [
+          "pred_0",
+          "pred_1"
+        ]
+      },
+      "errors": [
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0071,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服，每次5到10毫升，每天吃两次，喝之前要摇一摇。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0107,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服。每次吃5到10毫升，每天吃两次，喝之前摇一摇。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0111,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服，每次吃5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0071,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服，每次5到10毫升，一天吃两次，吃之前摇一摇。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0094,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服。每次喝5到10毫升，每天喝两次，喝之前要摇匀。",
+          "op": "real_glm_pos"
+        },
+        {
+          "label": 1,
+          "pred": 0,
+          "prob": 0.0075,
+          "drug": "藿香正气水",
+          "a": "口服。一次5-10毫升，一日2次，用时摇匀。",
+          "b": "口服，每次5到10毫升，一天吃两次，喝之前要摇一摇。",
+          "op": "real_glm_pos"
+        }
+      ]
+    }
+  },
+  "lora": {
+    "base_model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "base_local_dir": "models/qwen-base",
+    "method": "LoRA (peft)",
+    "lora_r": 8,
+    "lora_alpha": 16,
+    "lora_dropout": 0.05,
+    "lora_target_modules": [
+      "q_proj",
+      "v_proj"
+    ],
+    "trainable_params": 540672,
+    "total_params": 494573440,
+    "epochs": 3,
+    "batch_size": 2,
+    "grad_accum": 8,
+    "lr": 0.0001,
+    "max_len": 384,
+    "seed": 42,
+    "best_val_loss": 0.8501,
+    "test_loss": 0.8905,
+    "test_token_acc": 0.7736,
+    "train_time_sec": 448.4,
+    "device": "cpu"
+  },
+  "llm_compare": {
+    "glm": {
+      "model": "GLM-4-Flash",
+      "n": 40,
+      "json_valid_rate": 1.0,
+      "field_complete_rate": 1.0,
+      "entity_consistent_rate": 1.0,
+      "semantic_consistent_rate": 0.5,
+      "semantic_dosage_consistent_rate": 0.5,
+      "semantic_contra_consistent_rate": 1.0,
+      "latency_mean_ms": 2814.6,
+      "latency_median_ms": 2848.0,
+      "latency_p95_ms": 4116
+    },
+    "lora": {
+      "model": "Qwen2.5-0.5B-Instruct + LoRA",
+      "n": 40,
+      "json_valid_rate": 1.0,
+      "field_complete_rate": 1.0,
+      "entity_consistent_rate": 0.5,
+      "semantic_consistent_rate": 0.0,
+      "semantic_dosage_consistent_rate": 0.0,
+      "semantic_contra_consistent_rate": 1.0,
+      "latency_mean_ms": 859.9,
+      "latency_median_ms": 852.5,
+      "latency_p95_ms": 912
+    }
+  },
+  "ocr_real": {
+    "n": 20,
+    "has_dosage": 14,
+    "has_contra": 15,
+    "has_both": 14,
+    "avg_chars": 1420.5,
+    "avg_time_sec": 17.7
+  }
+}
