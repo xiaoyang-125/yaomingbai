@@ -1,5 +1,7 @@
 # 药明白 Python 图像/文本引擎依赖
 # 不含 torch / torchvision：由 deploy/Dockerfile 单独从 PyTorch CPU 源安装（体积小、不拉 CUDA）
+# 注意：paddleocr 会额外拉入非 headless 的 opencv-python / opencv-contrib-python，
+# 其 import cv2 在 Linux 上需要系统库 libGL.so.1（Dockerfile 已装 libgl1；裸机需 apt install -y libgl1）
 opencv-python-headless
 numpy
 edge-tts

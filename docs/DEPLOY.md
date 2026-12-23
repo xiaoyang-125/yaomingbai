@@ -194,7 +194,10 @@ rsync -avz web/dist/ ubuntu@<IP>:~/yaomingbai/web/dist/
 
 ```bash
 # 服务器（Python 3.12 + venv）
-sudo apt update && sudo apt install -y python3.12 python3.12-venv
+sudo apt update && sudo apt install -y python3.12 python3.12-venv libgl1 libglib2.0-0 libgomp1
+# 缺 libgl1 时：paddleocr 依赖的 opencv-python import cv2 会报
+#   ImportError: libGL.so.1: cannot open shared object file
+# 表现为服务能起、质量判定正常，但每次上传 3 秒内报「文字识别失败」
 cd ~/yaomingbai
 python3.12 -m venv image-engine
 image-engine/bin/pip install -r deploy/requirements.txt

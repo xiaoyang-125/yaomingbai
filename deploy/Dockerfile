@@ -29,8 +29,9 @@ WORKDIR /app
 ENV PYTHONUNBUFFERED=1 \
     PIP_INDEX_URL=https://pypi.tuna.tsinghua.edu.cn/simple
 
-# PaddlePaddle / OpenCV 运行时系统库（libgomp 是 paddle 并行运行时依赖）
-RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libglib2.0-0 \
+# PaddlePaddle / OpenCV 运行时系统库：libgomp 是 paddle 并行运行时依赖；
+# libgl1/libglib2.0-0 是 opencv-python 的 import cv2 依赖（paddleocr 会拉非 headless 版，Linux 缺了会 ImportError）
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 libglib2.0-0 libgl1 \
     && rm -rf /var/lib/apt/lists/*
 
 # OCR 预处理 + TTS + PaddleOCR + 语义模型（transformers）依赖

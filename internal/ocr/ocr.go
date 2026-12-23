@@ -10,6 +10,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"strings"
 	"sync"
 )
 
@@ -34,6 +35,29 @@ type request struct {
 	Cmd       string `json:"cmd,omitempty"` // exit 时使用
 }
 
+// tailBuffer 保留子进程 stderr 的尾部输出，子进程异常退出时附在报错里便于定位
+type tailBuffer struct {
+	mu  sync.Mutex
+	buf []byte
+	max int
+}
+
+func (t *tailBuffer) Write(p []byte) (int, error) {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	t.buf = append(t.buf, p...)
+	if len(t.buf) > t.max {
+		t.buf = t.buf[len(t.buf)-t.max:]
+	}
+	return len(p), nil
+}
+
+func (t *tailBuffer) String() string {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	return strings.TrimSpace(string(t.buf))
+}
+
 // Engine PaddleOCR 常驻子进程客户端
 type Engine struct {
 	python  string
@@ -42,11 +66,12 @@ type Engine struct {
 	cmd     *exec.Cmd
 	stdin   io.WriteCloser
 	stdout  *bufio.Scanner
+	stderr  *tailBuffer
 	started bool
 }
 
 func NewEngine(python, script string) *Engine {
-	return &Engine{python: python, script: script}
+	return &Engine{python: python, script: script, stderr: &tailBuffer{max: 4096}}
 }
 
 // Start 拉起 OCR 常驻子进程
@@ -65,7 +90,7 @@ func (e *Engine) Start() error {
 	if err != nil {
 		return fmt.Errorf("获取 stdout 管道失败: %w", err)
 	}
-	cmd.Stderr = os.Stderr // Python 侧日志直接透出便于排查
+	cmd.Stderr = io.MultiWriter(os.Stderr, e.stderr) // Python 侧日志直接透出，同时留尾部用于报错
 	if err := cmd.Start(); err != nil {
 		return fmt.Errorf("启动 OCR 引擎失败: %w", err)
 	}
@@ -73,15 +98,21 @@ func (e *Engine) Start() error {
 	sc := bufio.NewScanner(stdout)
 	sc.Buffer(make([]byte, 0, 64*1024), 8*1024*1024)
 
+	// 必须收到引擎就绪信号行 {"code":0,"msg":"engine_ready"} 才算启动成功；
+	// 子进程 import 失败（如缺 libGL.so.1）会立刻退出，不能当成已就绪
+	if !sc.Scan() {
+		_ = cmd.Process.Kill()
+		return fmt.Errorf("OCR 引擎启动即退出；stderr: %s", e.stderr.String())
+	}
+	if line := sc.Text(); !strings.Contains(line, "engine_ready") {
+		_ = cmd.Process.Kill()
+		return fmt.Errorf("OCR 引擎输出异常（未收到就绪信号）: %s；stderr: %s", line, e.stderr.String())
+	}
+
 	e.cmd = cmd
 	e.stdin = stdin
 	e.stdout = sc
 	e.started = true
-
-	// 消费引擎就绪信号行 {"code":0,"msg":"engine_ready"}
-	if sc.Scan() {
-		// ready 行直接忽略；若读不到说明引擎启动异常
-	}
 	return nil
 }
 
@@ -94,13 +125,15 @@ func (e *Engine) Recognize(imagePath string) (*Result, error) {
 	}
 	reqBytes, _ := json.Marshal(request{ImagePath: imagePath})
 	if _, err := e.stdin.Write(append(reqBytes, '\n')); err != nil {
-		return nil, fmt.Errorf("写入 OCR 请求失败: %w", err)
+		e.started = false
+		return nil, fmt.Errorf("写入 OCR 请求失败: %w；stderr: %s", err, e.stderr.String())
 	}
 	if !e.stdout.Scan() {
+		e.started = false
 		if err := e.stdout.Err(); err != nil {
-			return nil, fmt.Errorf("读取 OCR 响应失败: %w", err)
+			return nil, fmt.Errorf("读取 OCR 响应失败: %w；stderr: %s", err, e.stderr.String())
 		}
-		return nil, fmt.Errorf("OCR 引擎已退出")
+		return nil, fmt.Errorf("OCR 引擎已退出；stderr: %s", e.stderr.String())
 	}
 	var res Result
 	if err := json.Unmarshal(e.stdout.Bytes(), &res); err != nil {

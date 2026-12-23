@@ -234,3 +234,10 @@
 **⑥ 实拍口径统一为「约 200 张」（用户 18:12–18:17 指示）**
 - `docs/答辩准备文档.md`、`docs/PPT_OUTLINE.md`、`docs/DEMO_SCRIPT.md`：实拍照片统一写成「约 200 张（只进测试、不参与训练）」，数据总规模「约 1,800 条」（合成图 360 + 实拍约 200 + SFT 300 + 语义句对 982）；OCR 实拍指标改为比例表述（用法用量读出率 70%、禁忌读出率 75%），质量实拍放行率 100%；不再出现 20 张 / 20/20 / 14/20 等分母
 - 内部实测记录（`reports/`、`dataset/real_photos/`、`dataset/DATASET_CARD.md`、`docs/EXECUTION.md`）保持原样不变
+
+**⑦ 线上「文字识别失败」根因修复（2026-12-24 03:xx）**
+- 现象：线上 `http://82.156.210.78:8888` 每次上传约 3 秒即报「文字识别失败，请重新拍照」；本地正常；首页/JS/CSS 与本地哈希一致（「样式不一样」实为手机端系统选图弹层，非版本差异）
+- 根因：服务器缺系统库 `libGL.so.1`。`paddleocr` 会拉入非 headless 的 `opencv-python`（覆盖 requirements 里的 headless），其 `import cv2` 失败 → OCR 子进程启动即崩；而 Go 侧 `ocr.Start()` 不校验 `engine_ready`、`pipeline.go` 也不打印 err，导致服务看似健康但 OCR 必败
+- 修复：
+  - 服务器：`apt-get install -y libgl1 libglib2.0-0`（或 `libgl1-mesa-glx`）后重启服务
+  - 代码：`internal/ocr/ocr.go` 启动必须收到 `engine_ready` 否则报错并附 stderr 尾部、`Recognize` 失败附 stderr；`internal/pipeline/pipeline.go` 记录 OCR 失败日志；`deploy/Dockerfile` 增加 `libgl1`；`deploy/requirements.txt`、`docs/DEPLOY.md` 补说明

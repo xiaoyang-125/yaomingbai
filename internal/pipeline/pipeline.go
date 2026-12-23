@@ -75,6 +75,7 @@ func (p *Pipeline) Run(task *store.TaskState) {
 	// ---- 4.2 OCR 识别 ----
 	res, err := p.OCR.Recognize(ocrInput)
 	if err != nil {
+		log.Printf("[task %s] OCR 识别失败: %v", task.ID, err)
 		task.Fail("OCR 识别失败", "文字识别失败，请重新拍照")
 		return
 	}
